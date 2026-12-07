@@ -1,0 +1,201 @@
+"use client";
+// The assessment / lesson plan / slides generator form.
+import { useState } from "react";
+import {
+  DIFFICULTY_MIX,
+  GRADE_LEVELS,
+  LANGUAGES,
+  QUESTION_TYPES,
+  RESOURCE_TYPES,
+  SUBJECTS,
+  TERMS,
+} from "@/lib/options";
+
+const DEFAULTS = {
+  type: "assessment",
+  gradeLevel: "Grade 4",
+  subject: "Science",
+  term: "First Term",
+  week: "",
+  competency: "",
+  competencyCode: "",
+  language: "English",
+  localContext: "",
+  extraInstructions: "",
+  itemCount: 20,
+  questionTypes: ["multiple_choice", "true_or_false", "identification"],
+  difficultyMix: "60-30-10",
+  minutes: 50,
+  slideCount: 10,
+};
+
+const REMEMBERED = ["gradeLevel", "subject", "term", "language", "localContext"];
+const STORAGE_KEY = "kaguro-form";
+
+// The teacher's usual grade, subject, and language, remembered on this device.
+function savedChoices() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+export default function GeneratorForm({ initialType, busy, onSubmit }) {
+  const [form, setForm] = useState(() => ({ ...DEFAULTS, ...savedChoices(), type: initialType || DEFAULTS.type }));
+  const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+
+  function toggleQuestionType(id) {
+    set(
+      "questionTypes",
+      form.questionTypes.includes(id)
+        ? form.questionTypes.filter((q) => q !== id)
+        : QUESTION_TYPES.map((q) => q.id).filter((q) => q === id || form.questionTypes.includes(q))
+    );
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(REMEMBERED.map((k) => [k, form[k]]))));
+    } catch {}
+    onSubmit(form);
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      {/* 1. What to make */}
+      <fieldset className="grid gap-3 md:grid-cols-3">
+        <legend className="label mb-2">What do you want to make?</legend>
+        {RESOURCE_TYPES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => set("type", t.id)}
+            className={`rounded-2xl border p-4 text-left transition ${
+              form.type === t.id ? "border-pisara bg-pisara-light" : "border-tinta/15 bg-white hover:border-pisara/50"
+            }`}
+          >
+            <span className="block font-semibold">{t.label}</span>
+            <span className="mt-1 block text-xs text-tinta/60">{t.description}</span>
+          </button>
+        ))}
+      </fieldset>
+
+      {/* 2. Curriculum details */}
+      <div className="card grid gap-4 md:grid-cols-4">
+        <Select label="Grade level" value={form.gradeLevel} options={GRADE_LEVELS} onChange={(v) => set("gradeLevel", v)} />
+        <Select label="Learning area" value={form.subject} options={SUBJECTS} onChange={(v) => set("subject", v)} />
+        <Select label="Term" value={form.term} options={TERMS} onChange={(v) => set("term", v)} />
+        <div>
+          <label className="label" htmlFor="week">Week (optional)</label>
+          <input id="week" className="input" value={form.week} onChange={(e) => set("week", e.target.value)} placeholder="e.g. 3" />
+        </div>
+
+        <div className="md:col-span-3">
+          <label className="label" htmlFor="competency">Learning competency</label>
+          <textarea id="competency" className="input min-h-24" required value={form.competency}
+            onChange={(e) => set("competency", e.target.value)}
+            placeholder="Paste the learning competency from the MATATAG curriculum guide" />
+        </div>
+        <div>
+          <label className="label" htmlFor="code">Competency code (optional)</label>
+          <input id="code" className="input" value={form.competencyCode}
+            onChange={(e) => set("competencyCode", e.target.value)} placeholder="Leave blank if none" />
+        </div>
+      </div>
+
+      {/* 3. Language and localization */}
+      <div className="card grid gap-4 md:grid-cols-2">
+        <div>
+          <span className="label">Output language</span>
+          <div className="flex flex-wrap gap-2">
+            {LANGUAGES.map((l) => (
+              <button key={l.id} type="button" onClick={() => set("language", l.id)}
+                className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                  form.language === l.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
+                }`}>
+                {l.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="label" htmlFor="local">Local context for examples</label>
+          <input id="local" className="input" value={form.localContext}
+            onChange={(e) => set("localContext", e.target.value)}
+            placeholder="e.g. a fishing barangay in Samar" />
+        </div>
+      </div>
+
+      {/* 4. Options for the chosen type */}
+      <div className="card space-y-4">
+        {form.type === "assessment" && (
+          <>
+            <div className="grid gap-4 md:grid-cols-2">
+              <NumberField label="Number of items" value={form.itemCount} min={5} max={50} onChange={(v) => set("itemCount", v)} />
+              <Select label="Difficulty" value={form.difficultyMix}
+                options={DIFFICULTY_MIX.map((d) => ({ value: d.id, label: d.label }))}
+                onChange={(v) => set("difficultyMix", v)} />
+            </div>
+            <div>
+              <span className="label">Question types (in this order)</span>
+              <div className="flex flex-wrap gap-2">
+                {QUESTION_TYPES.map((q) => (
+                  <label key={q.id} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${
+                    form.questionTypes.includes(q.id) ? "border-pisara bg-pisara-light" : "border-tinta/15 bg-white"
+                  }`}>
+                    <input type="checkbox" className="accent-pisara" checked={form.questionTypes.includes(q.id)}
+                      onChange={() => toggleQuestionType(q.id)} />
+                    {q.label}
+                  </label>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+        {form.type === "lesson_plan" && (
+          <NumberField label="Lesson duration (minutes)" value={form.minutes} min={20} max={240} onChange={(v) => set("minutes", v)} />
+        )}
+        {form.type === "slides" && (
+          <NumberField label="Number of content slides" value={form.slideCount} min={5} max={20} onChange={(v) => set("slideCount", v)} />
+        )}
+        <div>
+          <label className="label" htmlFor="extra">Extra instructions (optional)</label>
+          <textarea id="extra" className="input min-h-20" value={form.extraInstructions}
+            onChange={(e) => set("extraInstructions", e.target.value)}
+            placeholder="e.g. Include a sea-safety example. Avoid questions about money." />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-4">
+        <button type="submit" className="btn-primary px-6 py-3 text-base" disabled={busy}>
+          {busy ? "KaGuro is drafting… (up to a minute)" : "Generate"}
+        </button>
+        <p className="text-xs text-tinta/60">Do not type learners&apos; names or other personal information.</p>
+      </div>
+    </form>
+  );
+}
+
+function Select({ label, value, options, onChange }) {
+  const items = options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+  return (
+    <div>
+      <label className="label">{label}</label>
+      <select className="input" value={value} onChange={(e) => onChange(e.target.value)}>
+        {items.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+  );
+}
+
+function NumberField({ label, value, min, max, onChange }) {
+  return (
+    <div>
+      <label className="label">{label}</label>
+      <input type="number" className="input" value={value} min={min} max={max}
+        onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
