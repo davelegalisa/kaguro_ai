@@ -34,7 +34,7 @@ export default function GeneratePage() {
   if (result) {
     return (
       <div className="mx-auto max-w-5xl">
-        <ResourceEditor resource={result} onBack={() => setResult(null)} />
+        <ResourceEditor resource={result} onBack={() => setResult(null)} backLabel="Generate more" />
       </div>
     );
   }

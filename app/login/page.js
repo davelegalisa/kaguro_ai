@@ -108,7 +108,7 @@ function LoginForm() {
 
           {mode === "signup" && (
             <p className="mt-4 text-xs text-tinta/60">
-              KaGuro AI is free to use. Each account gets 30 generations a month.
+              KaGuro AI is free to use. Each account gets 40 generations a month.
             </p>
           )}
         </div>

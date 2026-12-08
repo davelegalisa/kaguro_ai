@@ -14,7 +14,7 @@ export function titleOf(type, content) {
   return (type === "lesson_plan" ? content.lessonTitle : content.title) || "Untitled";
 }
 
-export default function ResourceEditor({ resource, onBack }) {
+export default function ResourceEditor({ resource, onBack, backLabel = "← Back" }) {
   const { user, profile } = useSession();
   const { type, input } = resource;
   const [content, setContent] = useState(resource.content);
@@ -63,7 +63,14 @@ export default function ResourceEditor({ resource, onBack }) {
     <div className="space-y-5">
       {/* Toolbar */}
       <div className="card sticky top-2 z-10 flex flex-wrap items-center gap-3 py-3">
-        {onBack && <button className="btn-ghost" onClick={onBack}>← Back</button>}
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="inline-flex items-center rounded-xl bg-banig px-4 py-2.5 text-sm font-semibold text-tinta shadow-sm transition hover:brightness-95"
+          >
+            {backLabel}
+          </button>
+        )}
         <div className="mr-auto">
           <p className="text-xs font-semibold uppercase tracking-wide text-tinta/50">{typeLabel(type)}</p>
           <p className="font-semibold">{titleOf(type, content)}</p>
@@ -75,18 +82,18 @@ export default function ResourceEditor({ resource, onBack }) {
         {type === "assessment" && (
           <>
             <button className="btn-secondary" disabled={!!busy}
-              onClick={() => exportFile("test", () => downloadTestPaper(content, input, profile))}>Test paper (.docx)</button>
+              onClick={() => exportFile("test", () => downloadTestPaper(content, input, profile))}>Click here to download test paper</button>
             <button className="btn-secondary" disabled={!!busy}
-              onClick={() => exportFile("key", () => downloadAnswerKey(content, input, profile))}>Answer key + TOS (.docx)</button>
+              onClick={() => exportFile("key", () => downloadAnswerKey(content, input, profile))}>Click here to download answer key</button>
           </>
         )}
         {type === "lesson_plan" && (
           <button className="btn-secondary" disabled={!!busy}
-            onClick={() => exportFile("plan", () => downloadLessonPlan(content, input, profile))}>Lesson plan (.docx)</button>
+            onClick={() => exportFile("plan", () => downloadLessonPlan(content, input, profile))}>Click here to download document</button>
         )}
         {type === "slides" && (
           <button className="btn-secondary" disabled={!!busy}
-            onClick={() => exportFile("pptx", () => downloadSlides(content, input))}>PowerPoint (.pptx)</button>
+            onClick={() => exportFile("pptx", () => downloadSlides(content, input))}>Click here to download slides</button>
         )}
       </div>
 
