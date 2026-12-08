@@ -1,4 +1,4 @@
-// POST /api/generate — the only place where the AI API key (Gemini or Groq) is used.
+// POST /api/generate — the only place where the AI API keys (Gemini, Groq, OpenRouter) are used.
 import { NextResponse } from "next/server";
 import { supabaseForUser } from "@/lib/supabaseServer";
 import {
@@ -7,6 +7,7 @@ import {
   availableEngines,
   friendlyAiError,
   generateJson,
+  limitMessage,
   limitUntil,
   resolveEngine,
 } from "@/lib/ai";
@@ -67,7 +68,7 @@ export async function POST(request) {
   const blocked = await blockedEngines();
   if (blocked[engine]) {
     const other = availableEngines().length > 1 ? " Choose another AI, or try again then." : " Please try again then.";
-    return fail(`${ENGINE_NAMES[engine]} has used up its free limit until ${manilaTime(blocked[engine])}.${other}`, 429);
+    return fail(`${ENGINE_NAMES[engine]} has reached its limit until ${manilaTime(blocked[engine])}.${other}`, 429);
   }
   try {
     const raw = await generateJson(engine, {
@@ -87,12 +88,12 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Generation failed:", error);
-    // If the AI's free limit ran out, remember it so the Generate form greys that AI out for everyone.
+    // If the AI's limit ran out, remember it so the Generate form greys that AI out for everyone.
     const until = limitUntil(engine, error);
     if (until && until.getTime() - Date.now() >= 60 * 1000) {
       await recordLimit(supabase, engine, until);
       const other = availableEngines().length > 1 ? " Choose another AI, or try again then." : " Please try again then.";
-      return fail(`${ENGINE_NAMES[engine]} has used up its free limit until ${manilaTime(until)}.${other}`, 429);
+      return fail(`${limitMessage(engine, error, manilaTime(until))}${other}`, 429);
     }
     return fail(friendlyAiError(engine, error), 502);
   }

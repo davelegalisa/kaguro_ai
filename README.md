@@ -20,20 +20,23 @@ Built with Next.js, the Google Gemini API, and Supabase.
    ```
 7. Open http://localhost:3000 and create an account. New accounts get the free plan (40 generations a month) automatically.
 
-## Choosing the AI (Gemini or Groq)
+## Choosing the AI (Gemini, Groq, or OpenRouter)
 
 Teachers pick the AI on the Generate form. The form only offers the AIs whose API key is set:
 
 - `GEMINI_API_KEY` turns on Google Gemini.
 - `GROQ_API_KEY` turns on Groq (GPT-OSS 120B by default; change with `GROQ_MODEL`). Free key at console.groq.com.
+- `OPENROUTER_API_KEY` turns on OpenRouter, one key for hundreds of models. The default model is Google's Gemma 4 26B, free (`google/gemma-4-26b-a4b-it:free`; change with `OPENROUTER_MODEL`, and pick a model that supports structured outputs). Free key at openrouter.ai → Keys.
 
-When both are set, teachers see an "AI to use" choice. `AI_PROVIDER` (`gemini` or `groq`) sets which one is selected first. Lesson plans record which AI wrote them in the Declaration of AI Use.
+When two or more are set, teachers see an "AI to use" choice. `AI_PROVIDER` (`gemini`, `groq`, or `openrouter`) sets which one is selected first. Lesson plans record which AI wrote them in the Declaration of AI Use.
 
-Groq's free plan allows only about 8,000 tokens per minute, so KaGuro caps Groq answers at 5,000 tokens (`GROQ_MAX_TOKENS`). Long tests may not fit; teachers are told to choose Gemini for those.
+Groq's free plan allows only about 8,000 tokens per minute, so KaGuro caps Groq answers at 5,000 tokens (`GROQ_MAX_TOKENS`). Long tests may not fit; teachers are told to choose another AI for those. OpenRouter answers are capped at 16,000 tokens (`OPENROUTER_MAX_TOKENS`), enough for a 50-item test.
 
-### When an AI's free limit runs out
+OpenRouter's free models allow 20 requests a minute and 50 a day for the whole app. Buying $10 of OpenRouter credit once raises that to 1,000 a day; free models still cost nothing. The daily count resets at 8:00 AM Philippine time.
 
-When Gemini or Groq says its free daily limit is used up, KaGuro greys that AI out on the Generate form for every teacher, shows when it will be back (Philippine time), and switches them to the other AI. It comes back by itself when the limit resets. Short per-minute limits (under a minute) are not recorded.
+### When an AI's limit runs out
+
+When Gemini, Groq, or OpenRouter says its free daily limit is used up, KaGuro greys that AI out on the Generate form for every teacher, shows when it will be back (Philippine time), and switches them to another AI. It comes back by itself when the limit resets. Short per-minute limits (under a minute) are not recorded.
 
 To turn this on, paste `supabase/ai-limits.sql` into the Supabase SQL Editor and run it. It shows a value named `AI_LIMITS_SECRET`; add that to `.env.local` and to Vercel (tick Sensitive). Without it, the app still works and teachers still get the "limit used up" message; the button just doesn't grey out.
 

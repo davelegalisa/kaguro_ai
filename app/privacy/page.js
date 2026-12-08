@@ -40,7 +40,7 @@ const SECTIONS = [
     title: "Services that process your data for us",
     items: [
       "Supabase stores your account, profile, and saved resources.",
-      "An AI service receives what you type into the generator and writes the resource: Google's Gemini API or Groq, which runs open AI models. If KaGuro AI uses Google's free tier, Google may use those prompts and responses to improve its products.",
+      "An AI service receives what you type into the generator and writes the resource: Google's Gemini API, Groq (which runs open AI models), or OpenRouter (which passes the request to the company running the chosen model, by default Google's free Gemma model). On free tiers, Google and other model providers may use those prompts and responses to improve their products.",
       "Vercel hosts the website.",
     ],
   },

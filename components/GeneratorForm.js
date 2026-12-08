@@ -39,6 +39,7 @@ const REMEMBERED = ["gradeLevel", "subject", "term", "language", "localContext",
 const AI_CHOICES = {
   gemini: { name: "Gemini", note: "Google's AI" },
   groq: { name: "Groq", note: "fast, free open models" },
+  openrouter: { name: "OpenRouter", note: "many AI models" },
 };
 const STORAGE_KEY = "kaguro-form";
 
@@ -192,9 +193,9 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
                 e.blockedUntil ? (
                   <button key={e.id} type="button" disabled aria-disabled="true"
                     title={`Free limit reached. Back at ${e.backAt}.`}
-                    className="cursor-not-allowed rounded-[4px] border border-dashed border-tinta/20 bg-tinta/5 px-4 py-1.5 text-sm font-semibold text-tinta/35">
+                    className="cursor-not-allowed rounded-[4px] border border-dashed text-left border-tinta/20 bg-tinta/5 px-4 py-1.5 text-sm font-semibold text-tinta/35">
                     {AI_CHOICES[e.id]?.name ?? e.label}
-                    <span className="ml-1.5 font-normal">· limit reached, back at {e.backAt}</span>
+                    <span className="ml-1.5 font-normal">· limit reached, <span className="whitespace-nowrap">back at {e.backAt}</span></span>
                   </button>
                 ) : (
                   <button key={e.id} type="button" onClick={() => set("ai", e.id)}
@@ -202,19 +203,19 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
                       form.ai === e.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
                     }`}>
                     {AI_CHOICES[e.id]?.name ?? e.label}
-                    <span className={`ml-1.5 font-normal ${form.ai === e.id ? "text-white/75" : "text-tinta/50"}`}>· {AI_CHOICES[e.id]?.note}</span>
+                    <span className={`ml-1.5 font-normal ${form.ai === e.id ? "text-white/75" : "text-tinta/50"}`}>· {e.note || AI_CHOICES[e.id]?.note}</span>
                   </button>
                 )
               )}
             </div>
             <p className="mt-1 text-xs text-tinta/60">
               {usedUp.length === engines.length
-                ? "Both AIs have reached their free limit for now. Please try again later."
+                ? `${engines.length === 2 ? "Both AIs have" : "All the AIs have"} reached their limit for now. Please try again later.`
                 : usedUp.length
-                  ? `${usedUp.map((e) => AI_CHOICES[e.id]?.name ?? e.label).join(" and ")} reached its free limit for now, so it can't be chosen until it resets.`
+                  ? `${usedUp.map((e) => AI_CHOICES[e.id]?.name ?? e.label).join(" and ")} ${usedUp.length > 1 ? "reached their limits" : "reached its limit"} for now, so ${usedUp.length > 1 ? "they" : "it"} can't be chosen until then.`
                   : form.ai === "groq"
-                    ? "Groq's free plan suits shorter results: up to about 20 test items. For longer tests, choose Gemini."
-                    : "Both follow the same format. Try each and keep the one you like."}
+                    ? "Groq's free plan suits shorter results: up to about 20 test items. For longer tests, choose another AI."
+                    : `${engines.length === 2 ? "Both follow" : "All follow"} the same format. Try each and keep the one you like.`}
             </p>
           </div>
         )}
