@@ -8,6 +8,7 @@ import SlidesEditor from "./SlidesEditor";
 import UnpackingEditor from "./UnpackingEditor";
 import { getSupabase } from "@/lib/supabaseClient";
 import { typeLabel } from "@/lib/options";
+import { normalizeLessonPlan } from "@/lib/lessonPlan";
 import { downloadAnswerKey, downloadLessonPlan, downloadTestPaper, downloadTos, downloadUnpacking } from "@/lib/exportWord";
 import { downloadSlides } from "@/lib/exportPptx";
 
@@ -18,7 +19,9 @@ export function titleOf(type, content) {
 export default function ResourceEditor({ resource, onBack, backLabel = "← Back" }) {
   const { user, profile } = useSession();
   const { type, input } = resource;
-  const [content, setContent] = useState(resource.content);
+  const [content, setContent] = useState(() =>
+    type === "lesson_plan" ? normalizeLessonPlan(resource.content) : resource.content
+  );
   const [id, setId] = useState(resource.id ?? null);
   const [status, setStatus] = useState(resource.id ? "Saved" : "Not saved yet");
   const [busy, setBusy] = useState("");
