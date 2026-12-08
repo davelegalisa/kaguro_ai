@@ -21,10 +21,10 @@ const MENU = [
 ];
 
 const TOOLS = [
-  { label: "Lesson Plan", Icon: LessonIcon },
-  { label: "Quiz & Assessment", Icon: QuizIcon },
-  { label: "Slides", Icon: SlidesIcon },
-  { label: "Unpack Competency", Icon: UnpackIcon },
+  { label: "Lesson Plan", Icon: LessonIcon, color: "text-pisara" },
+  { label: "Quiz & Assessment", Icon: QuizIcon, color: "text-gumamela" },
+  { label: "Slides", Icon: SlidesIcon, color: "text-banig-dark" },
+  { label: "Unpack Competency", Icon: UnpackIcon, color: "text-pisara" },
 ];
 
 const cq = (n) => `${n}cqw`;
@@ -44,7 +44,7 @@ export default function LaptopMockup({ className = "" }) {
             <div className="h-full shrink-0 border-r border-tinta/8 bg-white" style={{ width: cq(27.5), padding: `${cq(3.4)} ${cq(1.8)}` }}>
               <div className="flex items-center" style={{ gap: cq(1.3), paddingLeft: cq(0.8) }}>
                 <Image src="/logo.png" alt="" width={64} height={64} unoptimized className="shrink-0 rounded-[15%]" style={{ width: cq(4.6), height: cq(4.6) }} />
-                <span className="font-extrabold tracking-[-0.02em]" style={{ fontSize: cq(2.55) }}>KaGuro AI</span>
+                <span className="font-extrabold tracking-[-0.02em]" style={{ fontSize: cq(2.55) }}>KaGuro <span className="text-gumamela">AI</span></span>
               </div>
               <div style={{ marginTop: cq(4.6) }}>
                 {MENU.map(({ label, Icon, active }) => (
@@ -74,13 +74,13 @@ export default function LaptopMockup({ className = "" }) {
               <p className="font-extrabold leading-tight tracking-[-0.02em]" style={{ fontSize: cq(4.2) }}>Create with KaGuro AI</p>
               <p className="text-tinta/65" style={{ fontSize: cq(1.85), marginTop: cq(0.7) }}>What do you want to make today?</p>
               <div className="grid grid-cols-2" style={{ gap: cq(1.9), marginTop: cq(2.4) }}>
-                {TOOLS.map(({ label, Icon }) => (
+                {TOOLS.map(({ label, Icon, color }) => (
                   <div
                     key={label}
                     className="flex flex-col items-center justify-center bg-white shadow-[0_1px_4px_rgba(12,20,39,0.08)]"
                     style={{ height: cq(12.8), borderRadius: cq(1.1), gap: cq(1.3) }}
                   >
-                    <span className="flex text-pisara" style={{ fontSize: cq(3.9) }}><Icon size="1em" strokeWidth={1.9} /></span>
+                    <span className={`flex ${color}`} style={{ fontSize: cq(3.9) }}><Icon size="1em" strokeWidth={1.9} /></span>
                     <span className="font-bold" style={{ fontSize: cq(2.15) }}>{label}</span>
                   </div>
                 ))}

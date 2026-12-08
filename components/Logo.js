@@ -1,4 +1,4 @@
-// The KaGuro AI logo: the "KG.ai" tile (public/logo.png) and the name in bold navy.
+// The KaGuro AI logo: the "KG.ai" tile (public/logo.png) and the name in bold navy, with "AI" in flag red.
 import Image from "next/image";
 
 export function LogoMark({ size = 36 }) {
@@ -21,7 +21,7 @@ export default function Logo({ size = 36, showTagline = false, textClassName = "
     <span className={`inline-flex items-center ${gapClassName}`}>
       <LogoMark size={size} />
       <span className="leading-tight">
-        <span className={`font-extrabold tracking-[-0.02em] text-tinta ${textClassName}`}>KaGuro AI</span>
+        <span className={`font-extrabold tracking-[-0.02em] text-tinta ${textClassName}`}>KaGuro <span className="text-gumamela">AI</span></span>
         {showTagline && (
           <span className="block text-xs text-tinta/60">Your partner in teaching</span>
         )}

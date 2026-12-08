@@ -11,7 +11,7 @@ export default function manifest() {
     scope: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#004dd0",
+    theme_color: "#0038a8",
     lang: "en-PH",
     categories: ["education", "productivity"],
     icons: [

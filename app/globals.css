@@ -1,24 +1,34 @@
 @import "tailwindcss";
 
-/* ───────────── KaGuro AI visual identity ─────────────
-   Bright blue on white with navy ink, square-cornered buttons and bold sans headings.
-   pisara   = brand blue  (buttons, links, active tabs, icons)
-   banig    = accent      (small accent bars; now the same blue)
-   gumamela = red         (errors and delete buttons only)
-   papel    = page background (a light blue-grey)
-   tinta    = navy ink    (text, outlined buttons)                                    */
+/* ───────────── KaGuro AI visual identity: the Philippine flag ─────────────
+   Square-cornered buttons and bold sans headings, in the colors of the flag.
+   pisara   = flag blue    (main color: buttons, links, active tabs, icons)
+   gumamela = flag red     (the "AI" in the logo, accents; also errors and delete buttons)
+   banig    = flag yellow  (the sun: number badges, accent bars)
+   papel    = flag white   (page background, with a hint of blue)
+   tinta    = navy ink     (text, outlined buttons)                                    */
 @theme {
-  --color-pisara: #004dd0;
-  --color-pisara-dark: #003cab;
-  --color-pisara-light: #e6effd;
-  --color-banig: #004dd0;
-  --color-banig-light: #e6effd;
-  --color-papel: #f4f7fb;
-  --color-tinta: #0c1427;
+  --color-pisara: #0038a8;
+  --color-pisara-dark: #002a7f;
+  --color-pisara-light: #e8eefb;
   --color-gumamela: #ce1126;
+  --color-gumamela-light: #fdecee;
+  --color-banig: #fcd116;
+  --color-banig-light: #fff8d9;
+  --color-banig-dark: #8a6a00;
+  --color-papel: #f5f7fc;
+  --color-tinta: #0c1427;
 
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+/* A thin blue-and-red stripe across the top of every page, like the flag */
+body::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-pisara) 0 50%, var(--color-gumamela) 50% 100%);
 }
 
 body {
