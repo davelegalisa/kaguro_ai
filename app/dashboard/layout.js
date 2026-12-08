@@ -10,6 +10,7 @@ const NAV = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/dashboard/generate", label: "Generate" },
   { href: "/dashboard/library", label: "My Library" },
+  { href: "/dashboard/account", label: "Account" },
 ];
 
 export default function DashboardLayout({ children }) {
