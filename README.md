@@ -31,6 +31,12 @@ When both are set, teachers see an "AI to use" choice. `AI_PROVIDER` (`gemini` o
 
 Groq's free plan allows only about 8,000 tokens per minute, so KaGuro caps Groq answers at 5,000 tokens (`GROQ_MAX_TOKENS`). Long tests may not fit; teachers are told to choose Gemini for those.
 
+### When an AI's free limit runs out
+
+When Gemini or Groq says its free daily limit is used up, KaGuro greys that AI out on the Generate form for every teacher, shows when it will be back (Philippine time), and switches them to the other AI. It comes back by itself when the limit resets. Short per-minute limits (under a minute) are not recorded.
+
+To turn this on, paste `supabase/ai-limits.sql` into the Supabase SQL Editor and run it. It shows a value named `AI_LIMITS_SECRET`; add that to `.env.local` and to Vercel (tick Sensitive). Without it, the app still works and teachers still get the "limit used up" message; the button just doesn't grey out.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.

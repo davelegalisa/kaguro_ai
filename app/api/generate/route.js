@@ -1,7 +1,16 @@
 // POST /api/generate — the only place where the AI API key (Gemini or Groq) is used.
 import { NextResponse } from "next/server";
 import { supabaseForUser } from "@/lib/supabaseServer";
-import { ENGINE_LABELS, friendlyAiError, generateJson, resolveEngine } from "@/lib/ai";
+import {
+  ENGINE_LABELS,
+  ENGINE_NAMES,
+  availableEngines,
+  friendlyAiError,
+  generateJson,
+  limitUntil,
+  resolveEngine,
+} from "@/lib/ai";
+import { blockedEngines, manilaTime, recordLimit } from "@/lib/aiLimits";
 import { SYSTEM_INSTRUCTION, buildPrompt, cleanInput } from "@/lib/prompts";
 import { schemaFor } from "@/lib/schemas";
 import { tidyContent } from "@/lib/listText";
@@ -55,6 +64,11 @@ export async function POST(request) {
 
   // 4. Ask the AI the teacher chose, then log the generation so it counts toward the limit.
   const engine = resolveEngine(input.ai);
+  const blocked = await blockedEngines();
+  if (blocked[engine]) {
+    const other = availableEngines().length > 1 ? " Choose another AI, or try again then." : " Please try again then.";
+    return fail(`${ENGINE_NAMES[engine]} has used up its free limit until ${manilaTime(blocked[engine])}.${other}`, 429);
+  }
   try {
     const raw = await generateJson(engine, {
       prompt: buildPrompt(input),
@@ -73,6 +87,13 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Generation failed:", error);
+    // If the AI's free limit ran out, remember it so the Generate form greys that AI out for everyone.
+    const until = limitUntil(engine, error);
+    if (until && until.getTime() - Date.now() >= 60 * 1000) {
+      await recordLimit(supabase, engine, until);
+      const other = availableEngines().length > 1 ? " Choose another AI, or try again then." : " Please try again then.";
+      return fail(`${ENGINE_NAMES[engine]} has used up its free limit until ${manilaTime(until)}.${other}`, 429);
+    }
     return fail(friendlyAiError(engine, error), 502);
   }
 }

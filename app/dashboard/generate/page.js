@@ -23,6 +23,7 @@ function Generate() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null); // { type, input, content }
+  const [refreshKey, setRefreshKey] = useState(0); // re-checks which AIs are available after a failed try
 
   async function handleGenerate(form) {
     setBusy(true);
@@ -33,6 +34,7 @@ function Generate() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err.message);
+      setRefreshKey((k) => k + 1);
     }
     setBusy(false);
   }
@@ -52,7 +54,7 @@ function Generate() {
         <p className="mt-1 text-tinta/60">Start from a learning competency. You can edit everything afterward.</p>
       </div>
       {error && <p className="alert-error">{error}</p>}
-      <GeneratorForm key={initialType} initialType={initialType} busy={busy} onSubmit={handleGenerate} />
+      <GeneratorForm key={initialType} initialType={initialType} busy={busy} onSubmit={handleGenerate} refreshKey={refreshKey} />
     </div>
   );
 }

@@ -51,7 +51,7 @@ function savedChoices() {
   }
 }
 
-export default function GeneratorForm({ initialType, busy, onSubmit }) {
+export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey = 0 }) {
   const [form, setForm] = useState(() => {
     const saved = savedChoices();
     if (!LANGUAGES.some((l) => l.id === saved.language)) delete saved.language; // e.g. Waray, no longer offered
@@ -59,23 +59,38 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
   });
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
 
-  // Which AIs are set up (they need an API key). The choice only shows when there are two.
+  // Which AIs are set up (they need an API key) and which have used up their free limit for now.
+  // The choice only shows when there are two. A used-up AI is greyed out until its limit resets.
   const [engines, setEngines] = useState([]);
+  const [tick, setTick] = useState(0);
   useEffect(() => {
     let active = true;
-    fetch("/api/engines")
+    let timer;
+    fetch("/api/engines", { cache: "no-store" })
       .then((response) => response.json())
       .then((data) => {
         if (!active) return;
         const list = data.engines ?? [];
         setEngines(list);
-        setForm((f) => (list.some((e) => e.id === f.ai) ? f : { ...f, ai: data.default }));
+        const open = list.filter((e) => !e.blockedUntil);
+        setForm((f) => {
+          if (open.some((e) => e.id === f.ai)) return f;
+          return { ...f, ai: open[0]?.id ?? data.default };
+        });
+        // Check again as soon as the first used-up AI is due back.
+        const times = list.filter((e) => e.blockedUntil).map((e) => new Date(e.blockedUntil).getTime());
+        if (times.length) {
+          const wait = Math.max(5000, Math.min(...times) - Date.now() + 2000);
+          timer = setTimeout(() => setTick((t) => t + 1), Math.min(wait, 2 ** 31 - 1));
+        }
       })
       .catch(() => {});
     return () => {
       active = false;
+      clearTimeout(timer);
     };
-  }, []);
+  }, [refreshKey, tick]);
+  const usedUp = engines.filter((e) => e.blockedUntil);
 
   function toggleQuestionType(id) {
     set(
@@ -173,20 +188,33 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
           <div className="md:col-span-2">
             <span className="label">AI to use</span>
             <div className="flex flex-wrap gap-2">
-              {engines.map((e) => (
-                <button key={e.id} type="button" onClick={() => set("ai", e.id)}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
-                    form.ai === e.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
-                  }`}>
-                  {AI_CHOICES[e.id]?.name ?? e.label}
-                  <span className={`ml-1.5 font-normal ${form.ai === e.id ? "text-white/75" : "text-tinta/50"}`}>· {AI_CHOICES[e.id]?.note}</span>
-                </button>
-              ))}
+              {engines.map((e) =>
+                e.blockedUntil ? (
+                  <button key={e.id} type="button" disabled aria-disabled="true"
+                    title={`Free limit reached. Back at ${e.backAt}.`}
+                    className="cursor-not-allowed rounded-full border border-dashed border-tinta/20 bg-tinta/5 px-4 py-1.5 text-sm font-semibold text-tinta/35">
+                    {AI_CHOICES[e.id]?.name ?? e.label}
+                    <span className="ml-1.5 font-normal">· limit reached, back at {e.backAt}</span>
+                  </button>
+                ) : (
+                  <button key={e.id} type="button" onClick={() => set("ai", e.id)}
+                    className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                      form.ai === e.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
+                    }`}>
+                    {AI_CHOICES[e.id]?.name ?? e.label}
+                    <span className={`ml-1.5 font-normal ${form.ai === e.id ? "text-white/75" : "text-tinta/50"}`}>· {AI_CHOICES[e.id]?.note}</span>
+                  </button>
+                )
+              )}
             </div>
             <p className="mt-1 text-xs text-tinta/60">
-              {form.ai === "groq"
-                ? "Groq's free plan suits shorter results: up to about 20 test items. For longer tests, choose Gemini."
-                : "Both follow the same format. Try each and keep the one you like."}
+              {usedUp.length === engines.length
+                ? "Both AIs have reached their free limit for now. Please try again later."
+                : usedUp.length
+                  ? `${usedUp.map((e) => AI_CHOICES[e.id]?.name ?? e.label).join(" and ")} reached its free limit for now, so it can't be chosen until it resets.`
+                  : form.ai === "groq"
+                    ? "Groq's free plan suits shorter results: up to about 20 test items. For longer tests, choose Gemini."
+                    : "Both follow the same format. Try each and keep the one you like."}
             </p>
           </div>
         )}
