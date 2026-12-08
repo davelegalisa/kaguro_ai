@@ -6,7 +6,7 @@ export default function manifest() {
     name: "KaGuro AI",
     short_name: "KaGuro",
     description:
-      "AI learning assistant for Filipino teachers: MATATAG-aligned lesson plans, quizzes, and slides in English, Filipino, and Waray.",
+      "AI learning assistant for Filipino teachers: MATATAG-aligned lesson plans, quizzes, and slides in English and Filipino.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

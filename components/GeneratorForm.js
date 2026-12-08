@@ -45,7 +45,11 @@ function savedChoices() {
 }
 
 export default function GeneratorForm({ initialType, busy, onSubmit }) {
-  const [form, setForm] = useState(() => ({ ...DEFAULTS, ...savedChoices(), type: initialType || DEFAULTS.type }));
+  const [form, setForm] = useState(() => {
+    const saved = savedChoices();
+    if (!LANGUAGES.some((l) => l.id === saved.language)) delete saved.language; // e.g. Waray, no longer offered
+    return { ...DEFAULTS, ...saved, type: initialType || DEFAULTS.type };
+  });
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
 
   function toggleQuestionType(id) {

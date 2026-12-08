@@ -16,8 +16,8 @@ const FEATURES = [
     text: "Turn a learning competency into a ready-to-present deck with speaker notes.",
   },
   {
-    title: "Localized in three languages",
-    text: "Examples drawn from your own community, written in English, Filipino, or Waray.",
+    title: "Localized in two languages",
+    text: "Examples drawn from your own community, written in English or Filipino.",
   },
 ];
 
@@ -41,15 +41,12 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:pt-16">
-        <p className="mb-4 inline-block rounded-full bg-banig-light px-3 py-1 text-xs font-semibold text-tinta">
-          For DepEd teachers · MATATAG Curriculum
-        </p>
         <h1 className="max-w-3xl font-display text-4xl font-semibold leading-tight md:text-6xl">
           Less paperwork. <span className="text-pisara">More teaching.</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-tinta/70">
           KaGuro AI drafts lesson plans, quizzes, assessments, and slides from a single learning
-          competency — with examples your learners recognize, in English, Filipino, or Waray.
+          competency — with examples your learners recognize, in English or Filipino.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/login?mode=signup" className="btn-primary px-6 py-3 text-base">Get started free</Link>

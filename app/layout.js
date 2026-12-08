@@ -7,7 +7,7 @@ import RegisterServiceWorker from "@/components/RegisterServiceWorker";
 export const metadata = {
   title: "KaGuro AI — AI Learning Assistant for Filipino Teachers",
   description:
-    "Generate MATATAG-aligned lesson plans, quizzes, assessments, and PowerPoint slides with localized examples in English, Filipino, and Waray.",
+    "Generate MATATAG-aligned lesson plans, quizzes, assessments, and PowerPoint slides with localized examples in English and Filipino.",
   applicationName: "KaGuro AI",
   appleWebApp: { capable: true, title: "KaGuro AI", statusBarStyle: "default" },
 };
