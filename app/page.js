@@ -34,7 +34,7 @@ export default function LandingPage() {
         <Logo />
         <nav className="flex items-center gap-3">
           <Link href="/login" className="btn-ghost text-sm">Log in</Link>
-          <Link href="/login?mode=signup" className="btn-primary">Join the private beta</Link>
+          <Link href="/login?mode=signup" className="btn-primary">Sign up free</Link>
         </nav>
       </header>
 

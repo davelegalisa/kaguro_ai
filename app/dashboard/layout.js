@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import SessionProvider from "@/components/SessionProvider";
+import { Credit } from "@/components/CreditLine";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
@@ -48,7 +49,10 @@ export default function DashboardLayout({ children }) {
             Log out
           </button>
         </aside>
-        <main className="flex-1 px-5 py-6 md:px-10 md:py-8">{children}</main>
+        <main className="flex flex-1 flex-col px-5 py-6 md:min-h-screen md:px-10 md:py-8">
+          <div className="flex-1">{children}</div>
+          <Credit className="mt-12" />
+        </main>
       </div>
     </SessionProvider>
   );
