@@ -19,7 +19,7 @@ export default function Logo({ size = 36, showTagline = false }) {
           Ka<span className="text-pisara">Guro</span> <span className="text-banig">AI</span>
         </span>
         {showTagline && (
-          <span className="block text-xs text-tinta/60">Katuwang mo sa pagtuturo</span>
+          <span className="block text-xs text-tinta/60">Your partner in teaching</span>
         )}
       </span>
     </span>

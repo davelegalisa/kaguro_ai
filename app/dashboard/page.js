@@ -33,7 +33,7 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="font-display text-3xl font-semibold">Magandang araw, {firstName}!</h1>
+        <h1 className="font-display text-3xl font-semibold">Hello, Teacher {firstName}!</h1>
         <p className="mt-1 text-tinta/60">What are we preparing for class today?</p>
       </div>
 
