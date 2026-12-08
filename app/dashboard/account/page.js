@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/components/SessionProvider";
 import { getSupabase } from "@/lib/supabaseClient";
 import { PLAN_LABELS } from "@/lib/plans";
+import InstallAppButton from "@/components/InstallAppButton";
 
 export default function AccountPage() {
   const { user, profile } = useSession();
@@ -27,9 +28,8 @@ export default function AccountPage() {
 
       <div className="card space-y-3 text-sm">
         <h2 className="font-semibold">Install KaGuro AI on your phone</h2>
-        <p><span className="font-semibold">Android (Chrome):</span> tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
-        <p><span className="font-semibold">iPhone (Safari):</span> tap the Share button, then <b>Add to Home Screen</b>.</p>
-        <p><span className="font-semibold">Computer (Chrome or Edge):</span> click the install icon at the right end of the address bar.</p>
+        <p className="text-tinta/70">Get KaGuro AI on your home screen so it opens like an app.</p>
+        <InstallAppButton />
       </div>
 
       <div className="card flex flex-wrap gap-3">

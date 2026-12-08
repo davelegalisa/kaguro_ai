@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import SessionProvider from "@/components/SessionProvider";
 import { Credit } from "@/components/CreditLine";
+import InstallAppButton from "@/components/InstallAppButton";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
@@ -26,9 +27,21 @@ export default function DashboardLayout({ children }) {
     <SessionProvider>
       <div className="min-h-screen md:flex">
         <aside className="border-b border-tinta/10 bg-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-          <div className="flex items-center justify-between px-5 py-4 md:block md:py-6">
-            <Link href="/dashboard"><Logo size={32} /></Link>
-            <button onClick={signOut} className="btn-ghost md:hidden">Log out</button>
+          <div className="flex items-center justify-between gap-2 px-5 py-4 md:block md:py-6">
+            <Link href="/dashboard" className="shrink-0"><Logo size={32} /></Link>
+            <div className="flex items-center gap-1 md:hidden">
+              <InstallAppButton
+                className="btn-primary whitespace-nowrap px-3 py-2 text-xs"
+                showIcon={false}
+                label={
+                  <>
+                    <span className="min-[380px]:hidden">Get App</span>
+                    <span className="hidden min-[380px]:inline">Download App</span>
+                  </>
+                }
+              />
+              <button onClick={signOut} className="btn-ghost">Log out</button>
+            </div>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-0">
             {NAV.map((item) => {
@@ -46,6 +59,9 @@ export default function DashboardLayout({ children }) {
               );
             })}
           </nav>
+          <div className="hidden px-3 pt-6 md:block">
+            <InstallAppButton className="btn-secondary w-full" />
+          </div>
           <button onClick={signOut} className="btn-ghost absolute bottom-6 left-5 hidden md:inline-flex">
             Log out
           </button>

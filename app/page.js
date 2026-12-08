@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import InstallAppButton from "@/components/InstallAppButton";
 
 const FEATURES = [
   {
@@ -51,8 +52,9 @@ export default function LandingPage() {
           competency — with examples your learners recognize, in English, Filipino, or Waray.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/login?mode=signup" className="btn-primary px-6 py-3 text-base">Request beta access</Link>
-          <a href="#how" className="btn-secondary px-6 py-3 text-base">See how it works</a>
+          <Link href="/login?mode=signup" className="btn-primary px-6 py-3 text-base">Get started free</Link>
+          <InstallAppButton className="btn-secondary px-6 py-3 text-base" />
+          <a href="#how" className="btn-ghost px-4 py-3 text-base">See how it works</a>
         </div>
       </section>
 
