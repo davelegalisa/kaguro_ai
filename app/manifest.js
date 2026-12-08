@@ -10,8 +10,8 @@ export default function manifest() {
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",
-    background_color: "#f7f9fd",
-    theme_color: "#0038a8",
+    background_color: "#ffffff",
+    theme_color: "#004dd0",
     lang: "en-PH",
     categories: ["education", "productivity"],
     icons: [

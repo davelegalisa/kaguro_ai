@@ -5,13 +5,14 @@ import Logo from "@/components/Logo";
 import SessionProvider from "@/components/SessionProvider";
 import { Credit } from "@/components/CreditLine";
 import InstallAppButton from "@/components/InstallAppButton";
+import { HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/dashboard/generate", label: "Generate" },
-  { href: "/dashboard/library", label: "My Library" },
-  { href: "/dashboard/account", label: "Account" },
+  { href: "/dashboard", label: "Dashboard", Icon: HomeIcon },
+  { href: "/dashboard/generate", label: "Generate", Icon: SparkIcon },
+  { href: "/dashboard/library", label: "My Library", Icon: LibraryIcon },
+  { href: "/dashboard/account", label: "Account", Icon: UserIcon },
 ];
 
 export default function DashboardLayout({ children }) {
@@ -50,10 +51,11 @@ export default function DashboardLayout({ children }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                    active ? "bg-pisara-light text-pisara" : "text-tinta/70 hover:bg-tinta/5"
+                  className={`flex items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition ${
+                    active ? "bg-pisara-light text-pisara" : "text-tinta/75 hover:bg-tinta/5 hover:text-tinta"
                   }`}
                 >
+                  <item.Icon size={18} className="shrink-0" />
                   {item.label}
                 </Link>
               );

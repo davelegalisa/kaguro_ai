@@ -71,7 +71,7 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
         {onBack && (
           <button
             onClick={onBack}
-            className="inline-flex items-center rounded-xl bg-banig px-4 py-2.5 text-sm font-semibold text-tinta shadow-sm transition hover:brightness-95"
+            className="btn-primary"
           >
             {backLabel}
           </button>

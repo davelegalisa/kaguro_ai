@@ -1,5 +1,4 @@
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/fraunces";
 import "./globals.css";
 import SiteCredit from "@/components/CreditLine";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
@@ -14,7 +13,7 @@ export const metadata = {
 
 // The color of the phone's status bar when KaGuro AI is installed.
 export const viewport = {
-  themeColor: "#0038a8",
+  themeColor: "#004dd0",
 };
 
 export default function RootLayout({ children }) {

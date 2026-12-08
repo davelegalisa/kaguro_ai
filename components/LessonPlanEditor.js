@@ -43,7 +43,7 @@ export default function LessonPlanEditor({ content, onChange }) {
 
       <Part letter="L" title={`Learning Experiences · ${totalMinutes} minutes`}>
         {content.learningExperiences.map((step, i) => (
-          <div key={i} className="rounded-xl border border-tinta/10 bg-papel p-4">
+          <div key={i} className="rounded-md border border-tinta/10 bg-papel p-4">
             <div className="mb-2 grid gap-2 md:grid-cols-[1fr_7rem_auto]">
               <input className="input font-semibold" value={step.phase}
                 onChange={(e) => change((c) => { c.learningExperiences[i].phase = e.target.value; })} />
@@ -138,7 +138,7 @@ function Part({ letter, title, children }) {
   return (
     <section className="card space-y-3">
       <h3 className="flex items-center gap-3 font-display text-lg font-semibold">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-banig text-tinta">{letter}</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-pisara font-semibold text-white">{letter}</span>
         {title}
       </h3>
       {children}

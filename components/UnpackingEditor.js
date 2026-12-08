@@ -31,7 +31,7 @@ export default function UnpackingEditor({ content, onChange }) {
       <section className="card space-y-3">
         <h3 className="font-display text-lg font-semibold">Daily Learning Objectives</h3>
         {objectives.map((o, i) => (
-          <div key={i} className="rounded-xl border border-tinta/10 bg-papel p-4">
+          <div key={i} className="rounded-md border border-tinta/10 bg-papel p-4">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <label className="flex items-center gap-2 text-sm font-bold text-pisara">
                 Day
@@ -68,7 +68,7 @@ export default function UnpackingEditor({ content, onChange }) {
         <h3 className="mb-2 font-semibold">Objectives by Bloom&apos;s level</h3>
         <div className="flex flex-wrap gap-2 text-sm">
           {bloomCounts.map(([level, count]) => (
-            <span key={level} className="rounded-full bg-pisara-light px-3 py-1 text-pisara">
+            <span key={level} className="rounded-[3px] bg-pisara-light px-3 py-1 text-pisara">
               {level}: {count}
             </span>
           ))}

@@ -74,7 +74,7 @@ export default function LibraryPage() {
       <div className="flex flex-wrap gap-2">
         {[{ id: "all", label: "All" }, ...RESOURCE_TYPES].map((t) => (
           <button key={t.id} onClick={() => setFilter(t.id)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${filter === t.id ? "bg-pisara text-white" : "bg-white text-tinta/70"}`}>
+            className={`rounded-[4px] px-4 py-1.5 text-sm font-semibold ${filter === t.id ? "bg-pisara text-white" : "bg-white text-tinta/70"}`}>
             {t.label}
           </button>
         ))}
@@ -89,7 +89,7 @@ export default function LibraryPage() {
           {shown.map((item) => (
             <li key={item.id} className="card flex items-start justify-between gap-3">
               <button className="text-left" onClick={() => openResource(item.id)}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gumamela">{typeLabel(item.type)}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-pisara">{typeLabel(item.type)}</p>
                 <p className="font-semibold hover:text-pisara">{item.title}</p>
                 <p className="text-xs text-tinta/60">
                   {item.subject} · {item.grade_level} · {item.language} · {new Date(item.updated_at).toLocaleDateString("en-PH")}

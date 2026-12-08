@@ -43,7 +43,7 @@ export default function ReportButton({ type, title, content }) {
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/40 p-4 sm:items-center" onClick={close}>
           <div role="dialog" aria-modal="true" aria-labelledby="report-title"
-            className="w-full max-w-md rounded-2xl bg-white p-6 text-tinta shadow-xl" onClick={(e) => e.stopPropagation()}>
+            className="w-full max-w-md rounded-md bg-white p-6 text-tinta shadow-xl" onClick={(e) => e.stopPropagation()}>
             {state === "sent" ? (
               <>
                 <h2 id="report-title" className="font-display text-xl font-semibold">Thank you</h2>

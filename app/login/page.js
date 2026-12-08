@@ -66,13 +66,13 @@ function LoginForm() {
         <Link href="/" className="mb-8 inline-block"><Logo showTagline /></Link>
 
         <div className="card p-7">
-          <div className="mb-6 grid grid-cols-2 rounded-xl bg-papel p-1 text-sm font-semibold">
+          <div className="mb-6 grid grid-cols-2 rounded-md bg-papel p-1 text-sm font-semibold">
             {["login", "signup"].map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`rounded-lg py-2 transition ${mode === m ? "bg-white text-pisara shadow-sm" : "text-tinta/60"}`}
+                className={`rounded-[4px] py-2 transition ${mode === m ? "bg-white text-pisara shadow-sm" : "text-tinta/60"}`}
               >
                 {m === "login" ? "Log in" : "Create account"}
               </button>

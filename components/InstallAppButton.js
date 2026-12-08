@@ -141,14 +141,14 @@ export default function InstallAppButton({ className = "btn-primary", label = "D
             role="dialog"
             aria-modal="true"
             aria-labelledby="install-help-title"
-            className="w-full max-w-md rounded-2xl bg-white p-6 text-left text-tinta shadow-xl"
+            className="w-full max-w-md rounded-md bg-white p-6 text-left text-tinta shadow-xl"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 id="install-help-title" className="font-display text-xl font-semibold">{info.title}</h2>
             <ol className="mt-4 space-y-3 text-sm">
               {info.steps.map((step, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pisara text-xs font-semibold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-pisara text-xs font-semibold text-white">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{step}</span>

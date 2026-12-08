@@ -119,7 +119,7 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
             key={t.id}
             type="button"
             onClick={() => set("type", t.id)}
-            className={`rounded-2xl border p-4 text-left transition ${
+            className={`rounded-md border p-4 text-left transition ${
               form.type === t.id ? "border-pisara bg-pisara-light" : "border-tinta/15 bg-white hover:border-pisara/50"
             }`}
           >
@@ -170,7 +170,7 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
           <div className="flex flex-wrap gap-2">
             {LANGUAGES.map((l) => (
               <button key={l.id} type="button" onClick={() => set("language", l.id)}
-                className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                className={`rounded-[4px] border px-4 py-1.5 text-sm font-semibold transition ${
                   form.language === l.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
                 }`}>
                 {l.label}
@@ -192,13 +192,13 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
                 e.blockedUntil ? (
                   <button key={e.id} type="button" disabled aria-disabled="true"
                     title={`Free limit reached. Back at ${e.backAt}.`}
-                    className="cursor-not-allowed rounded-full border border-dashed border-tinta/20 bg-tinta/5 px-4 py-1.5 text-sm font-semibold text-tinta/35">
+                    className="cursor-not-allowed rounded-[4px] border border-dashed border-tinta/20 bg-tinta/5 px-4 py-1.5 text-sm font-semibold text-tinta/35">
                     {AI_CHOICES[e.id]?.name ?? e.label}
                     <span className="ml-1.5 font-normal">· limit reached, back at {e.backAt}</span>
                   </button>
                 ) : (
                   <button key={e.id} type="button" onClick={() => set("ai", e.id)}
-                    className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                    className={`rounded-[4px] border px-4 py-1.5 text-sm font-semibold transition ${
                       form.ai === e.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
                     }`}>
                     {AI_CHOICES[e.id]?.name ?? e.label}
@@ -235,7 +235,7 @@ export default function GeneratorForm({ initialType, busy, onSubmit, refreshKey 
               <span className="label">Question types (in this order)</span>
               <div className="flex flex-wrap gap-2">
                 {QUESTION_TYPES.map((q) => (
-                  <label key={q.id} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${
+                  <label key={q.id} className={`flex cursor-pointer items-center gap-2 rounded-[4px] border px-3 py-2 text-sm ${
                     form.questionTypes.includes(q.id) ? "border-pisara bg-pisara-light" : "border-tinta/15 bg-white"
                   }`}>
                     <input type="checkbox" className="accent-pisara" checked={form.questionTypes.includes(q.id)}

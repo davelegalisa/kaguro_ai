@@ -29,7 +29,7 @@ export default function AssessmentEditor({ content, input = {}, onChange }) {
       <div className="flex gap-2">
         {[["items", "Test items"], ["key", "Answer key & TOS"]].map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${tab === id ? "bg-pisara text-white" : "bg-white text-tinta/70"}`}>
+            className={`rounded-[4px] px-4 py-1.5 text-sm font-semibold ${tab === id ? "bg-pisara text-white" : "bg-white text-tinta/70"}`}>
             {label}
           </button>
         ))}
@@ -48,7 +48,7 @@ export default function AssessmentEditor({ content, input = {}, onChange }) {
                 onChange={(v) => change((c) => { c.sections[s].instructions = v; })} />
 
               {section.questions.map((q, i) => (
-                <div key={i} className="rounded-xl border border-tinta/10 bg-papel p-4">
+                <div key={i} className="rounded-md border border-tinta/10 bg-papel p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-bold text-pisara">Item {numberOf(s, i)}</span>
                     <div className="flex gap-1">
