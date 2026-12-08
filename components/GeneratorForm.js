@@ -27,6 +27,7 @@ const DEFAULTS = {
   difficultyMix: "60-30-10",
   minutes: 50,
   slideCount: 10,
+  days: 5,
 };
 
 const REMEMBERED = ["gradeLevel", "subject", "term", "language", "localContext"];
@@ -65,7 +66,7 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* 1. What to make */}
-      <fieldset className="grid gap-3 md:grid-cols-3">
+      <fieldset className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         <legend className="label mb-2">What do you want to make?</legend>
         {RESOURCE_TYPES.map((t) => (
           <button
@@ -159,6 +160,9 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
         )}
         {form.type === "slides" && (
           <NumberField label="Number of content slides" value={form.slideCount} min={5} max={20} onChange={(v) => set("slideCount", v)} />
+        )}
+        {form.type === "unpacking" && (
+          <NumberField label="Number of teaching days" value={form.days} min={1} max={10} onChange={(v) => set("days", v)} />
         )}
         <div>
           <label className="label" htmlFor="extra">Extra instructions (optional)</label>

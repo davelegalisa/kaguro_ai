@@ -10,7 +10,7 @@ create table if not exists public.profiles (
   school_head text,
   division text,
   region text,
-  plan text not null default 'pending' check (plan in ('pending', 'beta', 'free', 'pro')),
+  plan text not null default 'free' check (plan in ('pending', 'beta', 'free', 'pro')),
   created_at timestamptz not null default now()
 );
 
@@ -18,7 +18,7 @@ create table if not exists public.profiles (
 create table if not exists public.resources (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  type text not null check (type in ('assessment', 'lesson_plan', 'slides')),
+  type text not null check (type in ('assessment', 'lesson_plan', 'slides', 'unpacking')),
   title text not null,
   grade_level text,
   subject text,

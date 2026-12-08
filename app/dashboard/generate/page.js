@@ -1,19 +1,25 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import GeneratorForm from "@/components/GeneratorForm";
 import ResourceEditor from "@/components/ResourceEditor";
 import { generateResource } from "@/lib/api";
 import { RESOURCE_TYPES } from "@/lib/options";
 
-// Dashboard shortcuts open this page with ?type=lesson_plan, etc.
-// (Dashboard pages render only in the browser, after the login check, so window is available.)
-function typeFromUrl() {
-  const type = new URLSearchParams(window.location.search).get("type");
-  return RESOURCE_TYPES.some((t) => t.id === type) ? type : "assessment";
+// useSearchParams() needs a <Suspense> boundary around it.
+export default function GeneratePage() {
+  return (
+    <Suspense fallback={null}>
+      <Generate />
+    </Suspense>
+  );
 }
 
-export default function GeneratePage() {
-  const [initialType] = useState(typeFromUrl);
+function Generate() {
+  // Dashboard shortcuts open this page with ?type=lesson_plan, ?type=unpacking, etc.
+  const typeParam = useSearchParams().get("type");
+  const initialType = RESOURCE_TYPES.some((t) => t.id === typeParam) ? typeParam : "assessment";
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null); // { type, input, content }
@@ -46,7 +52,7 @@ export default function GeneratePage() {
         <p className="mt-1 text-tinta/60">Start from a learning competency. You can edit everything afterward.</p>
       </div>
       {error && <p className="alert-error">{error}</p>}
-      <GeneratorForm initialType={initialType} busy={busy} onSubmit={handleGenerate} />
+      <GeneratorForm key={initialType} initialType={initialType} busy={busy} onSubmit={handleGenerate} />
     </div>
   );
 }

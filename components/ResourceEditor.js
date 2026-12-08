@@ -5,9 +5,10 @@ import { useSession } from "./SessionProvider";
 import AssessmentEditor from "./AssessmentEditor";
 import LessonPlanEditor from "./LessonPlanEditor";
 import SlidesEditor from "./SlidesEditor";
+import UnpackingEditor from "./UnpackingEditor";
 import { getSupabase } from "@/lib/supabaseClient";
 import { typeLabel } from "@/lib/options";
-import { downloadAnswerKey, downloadLessonPlan, downloadTestPaper } from "@/lib/exportWord";
+import { downloadAnswerKey, downloadLessonPlan, downloadTestPaper, downloadUnpacking } from "@/lib/exportWord";
 import { downloadSlides } from "@/lib/exportPptx";
 
 export function titleOf(type, content) {
@@ -91,6 +92,10 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
           <button className="btn-secondary" disabled={!!busy}
             onClick={() => exportFile("plan", () => downloadLessonPlan(content, input, profile))}>Click here to download document</button>
         )}
+        {type === "unpacking" && (
+          <button className="btn-secondary" disabled={!!busy}
+            onClick={() => exportFile("unpack", () => downloadUnpacking(content, input, profile))}>Click here to download document</button>
+        )}
         {type === "slides" && (
           <button className="btn-secondary" disabled={!!busy}
             onClick={() => exportFile("pptx", () => downloadSlides(content, input))}>Click here to download slides</button>
@@ -104,6 +109,7 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
       {type === "assessment" && <AssessmentEditor content={content} onChange={handleChange} />}
       {type === "lesson_plan" && <LessonPlanEditor content={content} onChange={handleChange} />}
       {type === "slides" && <SlidesEditor content={content} onChange={handleChange} />}
+      {type === "unpacking" && <UnpackingEditor content={content} onChange={handleChange} />}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="font-display text-3xl font-semibold">Hello, Teacher {firstName}!</h1>
+        <h1 className="font-display text-3xl font-semibold">Good day, {firstName}!</h1>
         <p className="mt-1 text-tinta/60">What are we preparing for class today?</p>
       </div>
 
@@ -58,7 +58,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick actions */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {RESOURCE_TYPES.map((t) => (
           <Link key={t.id} href={`/dashboard/generate?type=${t.id}`}
             className="card block transition hover:-translate-y-0.5 hover:border-pisara">
