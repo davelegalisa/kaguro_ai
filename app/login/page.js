@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Logo from "@/components/Logo";
 import { getSupabase } from "@/lib/supabaseClient";
+import { PLAN_LIMITS } from "@/lib/plans";
 
 // useSearchParams() needs a <Suspense> boundary around it.
 export default function LoginPage() {
@@ -108,7 +109,7 @@ function LoginForm() {
 
           {mode === "signup" && (
             <p className="mt-4 text-xs text-tinta/60">
-              KaGuro AI is free to use. Each account gets 40 generations a month.
+              KaGuro AI is free to use. Each account gets {PLAN_LIMITS.free} generations a month.
             </p>
           )}
         </div>

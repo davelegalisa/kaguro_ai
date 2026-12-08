@@ -18,7 +18,7 @@ Built with Next.js, the Google Gemini API, and Supabase.
    ```bash
    npm run dev
    ```
-7. Open http://localhost:3000 and create an account. New accounts get the free plan (40 generations a month) automatically.
+7. Open http://localhost:3000 and create an account. New accounts get the free plan (100 generations a month; set in `lib/plans.js`) automatically.
 
 ## Choosing the AI (Gemini, Groq, OpenRouter, or Z.ai)
 
