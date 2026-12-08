@@ -8,7 +8,7 @@ import SlidesEditor from "./SlidesEditor";
 import UnpackingEditor from "./UnpackingEditor";
 import { getSupabase } from "@/lib/supabaseClient";
 import { typeLabel } from "@/lib/options";
-import { downloadAnswerKey, downloadLessonPlan, downloadTestPaper, downloadUnpacking } from "@/lib/exportWord";
+import { downloadAnswerKey, downloadLessonPlan, downloadTestPaper, downloadTos, downloadUnpacking } from "@/lib/exportWord";
 import { downloadSlides } from "@/lib/exportPptx";
 
 export function titleOf(type, content) {
@@ -86,6 +86,8 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
               onClick={() => exportFile("test", () => downloadTestPaper(content, input, profile))}>Click here to download test paper</button>
             <button className="btn-secondary" disabled={!!busy}
               onClick={() => exportFile("key", () => downloadAnswerKey(content, input, profile))}>Click here to download answer key</button>
+            <button className="btn-secondary" disabled={!!busy}
+              onClick={() => exportFile("tos", () => downloadTos(content, input, profile))}>Click here to download TOS</button>
           </>
         )}
         {type === "lesson_plan" && (
@@ -106,7 +108,7 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
         Review every part before using it in class. AI can make mistakes, especially with facts, translations, and answer keys.
       </p>
 
-      {type === "assessment" && <AssessmentEditor content={content} onChange={handleChange} />}
+      {type === "assessment" && <AssessmentEditor content={content} input={input} onChange={handleChange} />}
       {type === "lesson_plan" && <LessonPlanEditor content={content} onChange={handleChange} />}
       {type === "slides" && <SlidesEditor content={content} onChange={handleChange} />}
       {type === "unpacking" && <UnpackingEditor content={content} onChange={handleChange} />}

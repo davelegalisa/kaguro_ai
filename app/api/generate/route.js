@@ -60,7 +60,7 @@ export async function POST(request) {
       schema: schemaFor(input.type),
       systemInstruction: SYSTEM_INSTRUCTION,
     });
-    const content = tidyContent(input.type, raw);
+    const content = tidyContent(input.type, raw, input);
 
     await supabase.from("generations").insert({ user_id: user.id, kind: input.type });
 

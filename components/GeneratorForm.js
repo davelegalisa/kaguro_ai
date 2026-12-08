@@ -9,6 +9,7 @@ import {
   RESOURCE_TYPES,
   SUBJECTS,
   TERMS,
+  TEST_TYPES,
 } from "@/lib/options";
 
 const DEFAULTS = {
@@ -25,6 +26,7 @@ const DEFAULTS = {
   itemCount: 20,
   questionTypes: ["multiple_choice", "true_or_false", "identification"],
   difficultyMix: "60-30-10",
+  testType: "Summative Test",
   minutes: 50,
   slideCount: 10,
   days: 5,
@@ -94,10 +96,21 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
         </div>
 
         <div className="md:col-span-3">
-          <label className="label" htmlFor="competency">Learning competency</label>
-          <textarea id="competency" className="input min-h-24" required value={form.competency}
+          <label className="label" htmlFor="competency">
+            {form.type === "assessment" ? "Learning competencies" : "Learning competency"}
+          </label>
+          <textarea id="competency" className={`input ${form.type === "assessment" ? "min-h-32" : "min-h-24"}`} required value={form.competency}
             onChange={(e) => set("competency", e.target.value)}
-            placeholder="Paste the learning competency from the MATATAG curriculum guide" />
+            placeholder={
+              form.type === "assessment"
+                ? "Paste one competency per line. For a periodical exam, list every competency it covers."
+                : "Paste the learning competency from the MATATAG curriculum guide"
+            } />
+          {form.type === "assessment" && (
+            <p className="mt-1 text-xs text-tinta/60">
+              One competency per line. Each one becomes a row in the Table of Specifications.
+            </p>
+          )}
         </div>
         <div>
           <label className="label" htmlFor="code">Competency code (optional)</label>
@@ -133,7 +146,8 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
       <div className="card space-y-4">
         {form.type === "assessment" && (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-[1fr_0.6fr_1.4fr]">
+              <Select label="Type of test" value={form.testType} options={TEST_TYPES} onChange={(v) => set("testType", v)} />
               <NumberField label="Number of items" value={form.itemCount} min={5} max={50} onChange={(v) => set("itemCount", v)} />
               <Select label="Difficulty" value={form.difficultyMix}
                 options={DIFFICULTY_MIX.map((d) => ({ value: d.id, label: d.label }))}

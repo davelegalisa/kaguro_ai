@@ -7,13 +7,19 @@ import {
   ROMAN,
   answerKeyText,
   blankQuestion,
+  competencyList,
+  competencyOf,
+  itemList,
   numberedItems,
   tableOfSpecifications,
+  tosSubtitle,
 } from "@/lib/assessment";
 import { SmallSelect, TextField, edit, move } from "./fields";
 
-export default function AssessmentEditor({ content, onChange }) {
+export default function AssessmentEditor({ content, input = {}, onChange }) {
   const [tab, setTab] = useState("items");
+  const competencies = competencyList(input);
+  const competencyLabels = competencies.map((_, i) => `Competency ${i + 1}`);
   const change = (mutate) => edit(content, onChange, mutate);
   const numbers = numberedItems(content);
   const numberOf = (s, q) => numbers.find((n) => n.sectionIndex === s && n.questionIndex === q)?.number;
@@ -74,9 +80,13 @@ export default function AssessmentEditor({ content, onChange }) {
                     </div>
                   )}
 
-                  <div className="mt-3 grid gap-2 md:grid-cols-[1fr_auto_auto]">
+                  <div className={`mt-3 grid gap-2 ${competencies.length > 1 ? "md:grid-cols-[1fr_auto_auto_auto]" : "md:grid-cols-[1fr_auto_auto]"}`}>
                     <input className="input py-1.5 text-xs" placeholder="Why this answer is correct" value={q.explanation}
                       onChange={(e) => change((c) => { c.sections[s].questions[i].explanation = e.target.value; })} />
+                    {competencies.length > 1 && (
+                      <SmallSelect value={competencyLabels[competencyOf(q, competencies.length) - 1]} options={competencyLabels}
+                        onChange={(v) => change((c) => { c.sections[s].questions[i].competencyNumber = competencyLabels.indexOf(v) + 1; })} />
+                    )}
                     <SmallSelect value={q.bloomLevel} options={BLOOM_LEVELS}
                       onChange={(v) => change((c) => { c.sections[s].questions[i].bloomLevel = v; })} />
                     <SmallSelect value={q.difficulty} options={DIFFICULTIES}
@@ -85,22 +95,26 @@ export default function AssessmentEditor({ content, onChange }) {
                 </div>
               ))}
 
-              <button className="btn-secondary" onClick={() => change((c) => { c.sections[s].questions.push(blankQuestion(section.type)); })}>
+              <button className="btn-secondary" onClick={() => change((c) => {
+                const last = c.sections[s].questions.at(-1);
+                c.sections[s].questions.push(blankQuestion(section.type, last ? competencyOf(last, competencies.length) : 1));
+              })}>
                 + Add item
               </button>
             </section>
           ))}
         </>
       ) : (
-        <AnswerKey content={content} />
+        <AnswerKey content={content} input={input} />
       )}
     </div>
   );
 }
 
-function AnswerKey({ content }) {
+function AnswerKey({ content, input }) {
   const items = numberedItems(content);
-  const tos = tableOfSpecifications(content);
+  const tos = tableOfSpecifications(content, input);
+  const cell = "border border-tinta/40 px-2 py-2 text-center align-middle";
   return (
     <div className="space-y-5">
       <div className="card overflow-x-auto">
@@ -122,22 +136,44 @@ function AnswerKey({ content }) {
         </table>
       </div>
 
-      <div className="card">
-        <h3 className="mb-3 font-semibold">Table of Specifications (by Bloom&apos;s level)</h3>
-        <table className="w-full text-left text-sm">
-          <thead className="text-xs uppercase text-tinta/50">
-            <tr><th className="py-2">Level</th><th>Item numbers</th><th>No. of items</th><th>%</th></tr>
+      <div className="card overflow-x-auto">
+        <h3 className="text-center font-display text-lg font-semibold">Table of Specifications (TOS)</h3>
+        <p className="mb-4 text-center text-xs font-semibold">{tosSubtitle(content, input)}</p>
+        <table className="w-full min-w-[640px] border-collapse text-sm">
+          <thead className="text-xs">
+            <tr>
+              <th className={`${cell} text-left`}>Learning Competencies</th>
+              <th className={cell}>Weight (%)</th>
+              <th className={cell}>No. of Items</th>
+              {tos.headers.map((h) => (
+                <th key={h.label} className={cell}>{h.label}<br />({h.target})</th>
+              ))}
+              <th className={cell}>Item Placement</th>
+            </tr>
           </thead>
-          <tbody className="divide-y divide-tinta/10">
+          <tbody>
             {tos.rows.map((row) => (
-              <tr key={row.level}>
-                <td className="py-2">{row.level}</td>
-                <td>{row.numbers.join(", ")}</td>
-                <td>{row.count}</td>
-                <td>{row.percent}%</td>
+              <tr key={row.number}>
+                <td className={`${cell} text-left`}>{row.number}. {row.competency}</td>
+                <td className={cell}>{row.weight}</td>
+                <td className={`${cell} font-semibold`}>{row.count}</td>
+                {row.groups.map((numbers, g) => (
+                  <td key={g} className={cell}>
+                    {numbers.length ? (<>{numbers.length}<br /><span className="text-xs text-tinta/60">{itemList(numbers)}</span></>) : "—"}
+                  </td>
+                ))}
+                <td className={`${cell} font-semibold`}>{row.placement || "—"}</td>
               </tr>
             ))}
-            <tr className="font-semibold"><td className="py-2">Total</td><td /><td>{tos.total}</td><td>100%</td></tr>
+            <tr className="font-semibold">
+              <td className={cell}>TOTAL</td>
+              <td className={cell}>100%</td>
+              <td className={cell}>{tos.total}</td>
+              {tos.totals.map((t, g) => (
+                <td key={g} className={cell}>{t.count} {t.count === 1 ? "item" : "items"}<br />({t.percent})</td>
+              ))}
+              <td className={cell}>{tos.placement || "—"}</td>
+            </tr>
           </tbody>
         </table>
       </div>
