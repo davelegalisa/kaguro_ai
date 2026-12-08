@@ -40,6 +40,7 @@ const AI_CHOICES = {
   gemini: { name: "Gemini", note: "Google's AI" },
   groq: { name: "Groq", note: "fast, free open models" },
   openrouter: { name: "OpenRouter", note: "many AI models" },
+  zai: { name: "Z.ai", note: "free GLM models" },
 };
 const STORAGE_KEY = "kaguro-form";
 

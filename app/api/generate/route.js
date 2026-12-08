@@ -1,4 +1,4 @@
-// POST /api/generate — the only place where the AI API keys (Gemini, Groq, OpenRouter) are used.
+// POST /api/generate — the only place where the AI API keys (Gemini, Groq, OpenRouter, Z.ai) are used.
 import { NextResponse } from "next/server";
 import { supabaseForUser } from "@/lib/supabaseServer";
 import {

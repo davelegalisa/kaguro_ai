@@ -151,7 +151,7 @@ create table if not exists public.ai_limits (
   engine text primary key,
   blocked_until timestamptz not null
 );
--- Any short lowercase AI name (gemini, groq, openrouter, ...), so new AIs need no SQL change.
+-- Any short lowercase AI name (gemini, groq, openrouter, zai, ...), so new AIs need no SQL change.
 alter table public.ai_limits drop constraint if exists ai_limits_engine_check;
 alter table public.ai_limits add constraint ai_limits_engine_check check (engine ~ '^[a-z][a-z0-9_-]{1,29}$');
 alter table public.ai_limits enable row level security;
