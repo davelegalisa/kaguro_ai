@@ -138,7 +138,7 @@ function Part({ letter, title, children }) {
   return (
     <section className="card space-y-3">
       <h3 className="flex items-center gap-3 font-display text-lg font-semibold">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-banig text-white">{letter}</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-banig text-tinta">{letter}</span>
         {title}
       </h3>
       {children}

@@ -16,6 +16,7 @@ const SECTIONS = [
       "What you type into the generator, such as grade level, subject, and learning competency.",
       "The lesson plans, tests, and slides you save.",
       "A count of how many resources you generate each month, to apply your plan's limit.",
+      "Reports you send with the Report a problem button, including the result you reported.",
     ],
   },
   {
@@ -31,6 +32,7 @@ const SECTIONS = [
       "To generate the lesson plans, tests, and slides you ask for.",
       "To print your school details on the Word files you download.",
       "To apply monthly limits and keep the service running fairly.",
+      "To review reported results and improve KaGuro AI's instructions and safety.",
       "We do not sell your data and we do not show ads.",
     ],
   },
@@ -38,7 +40,7 @@ const SECTIONS = [
     title: "Services that process your data for us",
     items: [
       "Supabase stores your account, profile, and saved resources.",
-      "Google's Gemini API receives what you type into the generator and writes the resource. If KaGuro AI uses Google's free tier, Google may use those prompts and responses to improve its products.",
+      "An AI service receives what you type into the generator and writes the resource: Google's Gemini API or Groq, which runs open AI models. If KaGuro AI uses Google's free tier, Google may use those prompts and responses to improve its products.",
       "Vercel hosts the website.",
     ],
   },

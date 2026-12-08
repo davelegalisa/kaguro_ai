@@ -89,7 +89,7 @@ export default function LibraryPage() {
           {shown.map((item) => (
             <li key={item.id} className="card flex items-start justify-between gap-3">
               <button className="text-left" onClick={() => openResource(item.id)}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-banig">{typeLabel(item.type)}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-gumamela">{typeLabel(item.type)}</p>
                 <p className="font-semibold hover:text-pisara">{item.title}</p>
                 <p className="text-xs text-tinta/60">
                   {item.subject} · {item.grade_level} · {item.language} · {new Date(item.updated_at).toLocaleDateString("en-PH")}

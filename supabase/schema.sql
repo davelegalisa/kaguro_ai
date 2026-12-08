@@ -116,3 +116,21 @@ drop trigger if exists resources_touch_updated on public.resources;
 create trigger resources_touch_updated
   before update on public.resources
   for each row execute procedure public.touch_updated_at();
+
+
+-- ---------- Reports ("Report a problem" button) ----------
+-- Teachers can send reports. Nobody can read them through the app; you read them in the Supabase Table Editor.
+create table if not exists public.reports (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  resource_type text not null,
+  title text,
+  reason text not null,
+  details text,
+  content jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.reports enable row level security;
+drop policy if exists "Teachers can send reports" on public.reports;
+create policy "Teachers can send reports" on public.reports
+  for insert to authenticated with check (user_id = auth.uid());

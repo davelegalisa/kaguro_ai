@@ -14,7 +14,7 @@ export const metadata = {
 
 // The color of the phone's status bar when KaGuro AI is installed.
 export const viewport = {
-  themeColor: "#1f5f4a",
+  themeColor: "#0038a8",
 };
 
 export default function RootLayout({ children }) {

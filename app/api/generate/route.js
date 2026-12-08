@@ -1,13 +1,13 @@
-// POST /api/generate — the only place where the Gemini API key is used.
+// POST /api/generate — the only place where the AI API key (Gemini or Groq) is used.
 import { NextResponse } from "next/server";
 import { supabaseForUser } from "@/lib/supabaseServer";
-import { generateJson, friendlyGeminiError } from "@/lib/gemini";
+import { ENGINE_LABELS, friendlyAiError, generateJson, resolveEngine } from "@/lib/ai";
 import { SYSTEM_INSTRUCTION, buildPrompt, cleanInput } from "@/lib/prompts";
 import { schemaFor } from "@/lib/schemas";
 import { tidyContent } from "@/lib/listText";
 import { PLAN_LABELS, limitFor, startOfMonthManila } from "@/lib/plans";
 
-export const maxDuration = 60; // seconds; long lesson plans need time
+export const maxDuration = 120; // seconds; long tests and lesson plans need time
 
 const fail = (error, status) => NextResponse.json({ error }, { status });
 
@@ -53,9 +53,10 @@ export async function POST(request) {
     );
   }
 
-  // 4. Ask Gemini, then log the generation so it counts toward the limit.
+  // 4. Ask the AI the teacher chose, then log the generation so it counts toward the limit.
+  const engine = resolveEngine(input.ai);
   try {
-    const raw = await generateJson({
+    const raw = await generateJson(engine, {
       prompt: buildPrompt(input),
       schema: schemaFor(input.type),
       systemInstruction: SYSTEM_INSTRUCTION,
@@ -64,9 +65,14 @@ export async function POST(request) {
 
     await supabase.from("generations").insert({ user_id: user.id, kind: input.type });
 
-    return NextResponse.json({ content, input, usage: { used: used + 1, limit, plan } });
+    // Remember which AI wrote it, for the AI-use declaration in exported files.
+    return NextResponse.json({
+      content,
+      input: { ...input, ai: engine, engine: ENGINE_LABELS[engine] },
+      usage: { used: used + 1, limit, plan },
+    });
   } catch (error) {
     console.error("Generation failed:", error);
-    return fail(friendlyGeminiError(error), 502);
+    return fail(friendlyAiError(engine, error), 502);
   }
 }

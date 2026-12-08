@@ -1,6 +1,6 @@
 # KaGuro AI — AI Learning Assistant for Filipino Teachers
 
-Generate MATATAG-aligned lesson plans (ILAW format), quizzes and assessments (with a separate answer key and TOS), and PowerPoint slides from a single learning competency — with localized examples in English, Filipino, or Waray.
+Generate MATATAG-aligned lesson plans (ILAW format), quizzes and assessments (with a separate answer key and TOS), PowerPoint slides, and unpacked learning competencies — with localized examples in English or Filipino.
 
 Built with Next.js, the Google Gemini API, and Supabase.
 
@@ -18,8 +18,29 @@ Built with Next.js, the Google Gemini API, and Supabase.
    ```bash
    npm run dev
    ```
-7. Open http://localhost:3000, create an account, then approve it in Supabase:
-   **Table Editor → profiles → plan → change `pending` to `beta`**.
+7. Open http://localhost:3000 and create an account. New accounts get the free plan (40 generations a month) automatically.
+
+## Choosing the AI (Gemini or Groq)
+
+Teachers pick the AI on the Generate form. The form only offers the AIs whose API key is set:
+
+- `GEMINI_API_KEY` turns on Google Gemini.
+- `GROQ_API_KEY` turns on Groq (GPT-OSS 120B by default; change with `GROQ_MODEL`). Free key at console.groq.com.
+
+When both are set, teachers see an "AI to use" choice. `AI_PROVIDER` (`gemini` or `groq`) sets which one is selected first. Lesson plans record which AI wrote them in the Declaration of AI Use.
+
+Groq's free plan allows only about 8,000 tokens per minute, so KaGuro caps Groq answers at 5,000 tokens (`GROQ_MAX_TOKENS`). Long tests may not fit; teachers are told to choose Gemini for those.
+
+## Restoring on a new computer
+
+Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.
+
+1. Install Node.js, Visual Studio Code, and Git.
+2. Get the code: either unzip this backup, or in VS Code choose **Clone Git Repository** and pick `kaguro-ai` from your GitHub account.
+3. Create `.env.local` again. It is never backed up (it holds secret keys). Copy the values from **Vercel → your project → Settings → Environments → Production → Environment Variables**, or from Google AI Studio (Gemini key) and Supabase (**Project Settings → API**).
+4. Run `npm install`, then `npm run dev`.
+
+You do not need to run the database script again: your Supabase project still has all your tables, accounts, and saved work.
 
 ## Project map
 

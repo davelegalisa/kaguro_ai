@@ -1,6 +1,6 @@
 "use client";
 // The assessment / lesson plan / slides generator form.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   DIFFICULTY_MIX,
   GRADE_LEVELS,
@@ -27,12 +27,19 @@ const DEFAULTS = {
   questionTypes: ["multiple_choice", "true_or_false", "identification"],
   difficultyMix: "60-30-10",
   testType: "Summative Test",
+  ai: "",
   minutes: 50,
   slideCount: 10,
   days: 5,
 };
 
-const REMEMBERED = ["gradeLevel", "subject", "term", "language", "localContext"];
+const REMEMBERED = ["gradeLevel", "subject", "term", "language", "localContext", "ai"];
+
+// Names and short notes shown on the "AI to use" buttons.
+const AI_CHOICES = {
+  gemini: { name: "Gemini", note: "Google's AI" },
+  groq: { name: "Groq", note: "fast, free open models" },
+};
 const STORAGE_KEY = "kaguro-form";
 
 // The teacher's usual grade, subject, and language, remembered on this device.
@@ -51,6 +58,24 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
     return { ...DEFAULTS, ...saved, type: initialType || DEFAULTS.type };
   });
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+
+  // Which AIs are set up (they need an API key). The choice only shows when there are two.
+  const [engines, setEngines] = useState([]);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/engines")
+      .then((response) => response.json())
+      .then((data) => {
+        if (!active) return;
+        const list = data.engines ?? [];
+        setEngines(list);
+        setForm((f) => (list.some((e) => e.id === f.ai) ? f : { ...f, ai: data.default }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function toggleQuestionType(id) {
     set(
@@ -144,6 +169,27 @@ export default function GeneratorForm({ initialType, busy, onSubmit }) {
             onChange={(e) => set("localContext", e.target.value)}
             placeholder="e.g. a fishing barangay in Samar" />
         </div>
+        {engines.length > 1 && (
+          <div className="md:col-span-2">
+            <span className="label">AI to use</span>
+            <div className="flex flex-wrap gap-2">
+              {engines.map((e) => (
+                <button key={e.id} type="button" onClick={() => set("ai", e.id)}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                    form.ai === e.id ? "border-pisara bg-pisara text-white" : "border-tinta/15 bg-white"
+                  }`}>
+                  {AI_CHOICES[e.id]?.name ?? e.label}
+                  <span className={`ml-1.5 font-normal ${form.ai === e.id ? "text-white/75" : "text-tinta/50"}`}>· {AI_CHOICES[e.id]?.note}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-xs text-tinta/60">
+              {form.ai === "groq"
+                ? "Groq's free plan suits shorter results: up to about 20 test items. For longer tests, choose Gemini."
+                : "Both follow the same format. Try each and keep the one you like."}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* 4. Options for the chosen type */}

@@ -1,23 +1,31 @@
 @import "tailwindcss";
 
-/* ───────────── KaGuro AI visual identity ─────────────
-   pisara   = chalkboard green  (main brand color)
-   banig    = woven-mat gold    (accent, highlights)
-   papel    = warm paper        (page background)
-   tinta    = ink               (body text)
-   gumamela = hibiscus red      (errors, warnings)          */
+/* ───────────── KaGuro AI visual identity: the Philippine flag ─────────────
+   pisara   = flag blue           (main brand color: buttons, links, active tabs)
+   gumamela = flag red            (accent; also errors and delete buttons)
+   banig    = flag golden yellow  (highlights: "Generate more", accent bars)
+   papel    = flag white          (page background, with a hint of blue)
+   tinta    = ink                 (body text)                                  */
 @theme {
-  --color-pisara: #1f5f4a;
-  --color-pisara-dark: #154536;
-  --color-pisara-light: #e6f0ec;
-  --color-banig: #e8a33d;
-  --color-banig-light: #fdf1dc;
-  --color-papel: #fbf8f1;
-  --color-tinta: #1b1f24;
-  --color-gumamela: #c8423b;
+  --color-pisara: #0038a8;
+  --color-pisara-dark: #002a7f;
+  --color-pisara-light: #e8eefb;
+  --color-banig: #fcd116;
+  --color-banig-light: #fff8d9;
+  --color-papel: #f7f9fd;
+  --color-tinta: #141b2d;
+  --color-gumamela: #ce1126;
 
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-display: "Fraunces Variable", Georgia, serif;
+}
+
+/* A thin blue-and-red stripe across the top of every page, like the flag */
+body::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-pisara) 0 50%, var(--color-gumamela) 50% 100%);
 }
 
 body {

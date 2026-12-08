@@ -6,6 +6,7 @@ import AssessmentEditor from "./AssessmentEditor";
 import LessonPlanEditor from "./LessonPlanEditor";
 import SlidesEditor from "./SlidesEditor";
 import UnpackingEditor from "./UnpackingEditor";
+import ReportButton from "./ReportButton";
 import { getSupabase } from "@/lib/supabaseClient";
 import { typeLabel } from "@/lib/options";
 import { normalizeLessonPlan } from "@/lib/lessonPlan";
@@ -76,7 +77,10 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
           </button>
         )}
         <div className="mr-auto">
-          <p className="text-xs font-semibold uppercase tracking-wide text-tinta/50">{typeLabel(type)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-tinta/50">
+            {typeLabel(type)}
+            {input?.engine && <span className="font-normal normal-case tracking-normal"> · by {input.engine}</span>}
+          </p>
           <p className="font-semibold">{titleOf(type, content)}</p>
           <p className="text-xs text-tinta/60">{status}</p>
         </div>
@@ -107,9 +111,10 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
         )}
       </div>
 
-      <p className="alert-info">
-        Review every part before using it in class. AI can make mistakes, especially with facts, translations, and answer keys.
-      </p>
+      <div className="alert-info flex flex-wrap items-center justify-between gap-2">
+        <span>Review every part before using it in class. AI can make mistakes, especially with facts, translations, and answer keys.</span>
+        <ReportButton type={type} title={titleOf(type, content)} content={content} />
+      </div>
 
       {type === "assessment" && <AssessmentEditor content={content} input={input} onChange={handleChange} />}
       {type === "lesson_plan" && <LessonPlanEditor content={content} onChange={handleChange} />}
