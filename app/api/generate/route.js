@@ -4,6 +4,7 @@ import { supabaseForUser } from "@/lib/supabaseServer";
 import { generateJson, friendlyGeminiError } from "@/lib/gemini";
 import { SYSTEM_INSTRUCTION, buildPrompt, cleanInput } from "@/lib/prompts";
 import { schemaFor } from "@/lib/schemas";
+import { tidyContent } from "@/lib/listText";
 import { PLAN_LABELS, limitFor, startOfMonthManila } from "@/lib/plans";
 
 export const maxDuration = 60; // seconds; long lesson plans need time
@@ -54,11 +55,12 @@ export async function POST(request) {
 
   // 4. Ask Gemini, then log the generation so it counts toward the limit.
   try {
-    const content = await generateJson({
+    const raw = await generateJson({
       prompt: buildPrompt(input),
       schema: schemaFor(input.type),
       systemInstruction: SYSTEM_INSTRUCTION,
     });
+    const content = tidyContent(input.type, raw);
 
     await supabase.from("generations").insert({ user_id: user.id, kind: input.type });
 
