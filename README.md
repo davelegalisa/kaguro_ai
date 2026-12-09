@@ -55,6 +55,18 @@ On the **Item Analysis & MPS** page a teacher types the exam name, the number of
 
 To let teachers **save** reports to My Library, paste `supabase/item-analysis.sql` into the Supabase SQL Editor and run it once. Without it, downloading still works.
 
+## My Classes (class records, SF2, SF9)
+
+A teacher makes a class (grade, section, school year) and types or pastes the learners once (name, sex, LRN, age). The same list feeds:
+
+- **Class Records**: one per subject and term, like DepEd's e-class record: Written/Oral Works, Performance Tasks, and Examinations (Summative Test 1 30%, Summative Test 2 30%, Term Exam 40%). Weights come from DepEd Order No. 015, s. 2026 (Grades 4–10: 20/50/30 for most learning areas, 20/60/20 for EPP/TLE and MAPEH) and can be changed per subject. SY 2026–2027 uses the adjusted transmutation table (initial grade 70.00 = 75); from SY 2027–2028, zero-based grading.
+- **Attendance (SF2)**: one sheet per month; blank = present, x = absent, T = tardy; holidays marked as no-class days.
+- **Term Grades (SF9)**: term grades, final grades, general average, and core values ratings; SF9 report cards for Grades 2–10 (one sheet per learner, two landscape pages on long bond paper).
+
+Everything downloads as Excel with working formulas. Kindergarten and Grade 1 (descriptive grading) get the class list and SF2 only. The math is in `lib/classRecord.js`; the forms are in `lib/exportClassForms.js`.
+
+To turn it on, paste `supabase/classes.sql` into the Supabase SQL Editor and run it once. Each teacher sees only their own classes.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.
@@ -72,7 +84,7 @@ You do not need to run the database script again: your Supabase project still ha
 |---|---|
 | `app/page.js` | Landing page |
 | `app/login/page.js` | Log in and create account |
-| `app/dashboard/` | Teacher dashboard, generator, library, worksheets, and item analysis |
+| `app/dashboard/` | Teacher dashboard, generator, library, classes, worksheets, and item analysis |
 | `app/api/generate/route.js` | Server route that checks limits and calls Gemini |
 | `components/` | Generator form, editors, logo |
 | `lib/prompts.js` | Everything the app tells Gemini |
@@ -83,6 +95,7 @@ You do not need to run the database script again: your Supabase project still ha
 | `supabase/schema.sql` | Database tables and security rules |
 | `supabase/worksheets.sql` | Worksheets folders, file storage, and admins |
 | `supabase/item-analysis.sql` | Lets item analysis reports be saved in My Library |
+| `supabase/classes.sql` | My Classes table (class lists, records, attendance) |
 
 ## Safety notes
 

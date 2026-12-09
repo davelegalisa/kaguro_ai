@@ -15,6 +15,7 @@ const SECTIONS = [
       "School details you choose to enter: school, school head, schools division, and region.",
       "What you type into the generator, such as grade level, subject, and learning competency.",
       "The lesson plans, tests, slides, and item analysis reports you save. Item analysis reports hold only class totals (how many learners got each item right), not learners' names or individual scores.",
+      "Class lists you keep in My Classes: learners' names, sex, LRN, and age, with the scores, attendance, and core values ratings you record. Only your account can see a class you make.",
       "A count of how many resources you generate each month, to apply your plan's limit.",
       "Reports you send with the Report a problem button, including the result you reported.",
     ],
@@ -22,7 +23,8 @@ const SECTIONS = [
   {
     title: "What we ask you not to enter",
     items: [
-      "Learners' names, photos, grades, or any other personal information about learners. KaGuro AI does not need it, and you should never type it into the app.",
+      "Learners' names or other personal information in the generator (the AI tools). Keep class lists and grades in My Classes only; that part is never sent to an AI service.",
+      "Photos of learners or sensitive details about them, such as health or family matters. KaGuro AI does not need them anywhere.",
     ],
   },
   {
@@ -31,6 +33,7 @@ const SECTIONS = [
       "To let you log in and keep your saved work.",
       "To generate the lesson plans, tests, and slides you ask for.",
       "To print your school details on the Word files you download.",
+      "To make the class records, SF2 attendance reports, and SF9 report cards you download from My Classes.",
       "To apply monthly limits and keep the service running fairly.",
       "To review reported results and improve KaGuro AI's instructions and safety.",
       "We do not sell your data and we do not show ads.",
@@ -39,7 +42,7 @@ const SECTIONS = [
   {
     title: "Services that process your data for us",
     items: [
-      "Supabase stores your account, profile, and saved resources.",
+      "Supabase stores your account, profile, saved resources, and My Classes data. My Classes data is never sent to an AI service.",
       "An AI service receives what you type into the generator and writes the resource: Google's Gemini API, Groq (which runs open AI models), OpenRouter (which passes the request to the company running the chosen model, by default Google's free Gemma model), or Z.ai, which runs its own GLM models. On free tiers, Google and other model providers may use those prompts and responses to improve their products.",
       "Vercel hosts the website.",
     ],
@@ -48,12 +51,15 @@ const SECTIONS = [
     title: "How long we keep it",
     items: [
       "We keep your account and saved resources until you delete them or ask us to delete your account.",
+      "A class and everything in it is kept until you delete the class or your account.",
     ],
   },
   {
     title: "Your choices and rights",
     items: [
       "You can edit your school details and delete saved resources at any time inside the app.",
+      "You can edit or remove learners, and delete whole classes, at any time in My Classes.",
+      "If you keep learners' information in My Classes, follow your school's and DepEd's data privacy rules for learner records.",
       "You can ask us to delete your whole account on the Delete your account page.",
       "You may ask to access or correct your personal data, in line with the Data Privacy Act of 2012 (Republic Act No. 10173).",
     ],

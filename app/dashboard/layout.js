@@ -16,6 +16,7 @@ import {
   MenuIcon,
   SparkIcon,
   UserIcon,
+  UsersIcon,
 } from "@/components/Icons";
 import { getSupabase } from "@/lib/supabaseClient";
 
@@ -23,6 +24,7 @@ const NAV = [
   { href: "/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/dashboard/generate", label: "Generate", Icon: SparkIcon },
   { href: "/dashboard/library", label: "My Library", Icon: LibraryIcon },
+  { href: "/dashboard/classes", label: "My Classes", Icon: UsersIcon },
   { href: "/dashboard/worksheets", label: "Worksheets", Icon: FolderIcon },
   { href: "/dashboard/item-analysis", label: "Item Analysis & MPS", Icon: ChartIcon },
   { href: "/dashboard/account", label: "Account", Icon: UserIcon },
