@@ -6,7 +6,7 @@ import Logo from "@/components/Logo";
 import SessionProvider from "@/components/SessionProvider";
 import { Credit } from "@/components/CreditLine";
 import InstallAppButton from "@/components/InstallAppButton";
-import { FolderIcon, HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
+import { ChartIcon, FolderIcon, HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
@@ -14,6 +14,7 @@ const NAV = [
   { href: "/dashboard/generate", label: "Generate", Icon: SparkIcon },
   { href: "/dashboard/library", label: "My Library", Icon: LibraryIcon },
   { href: "/dashboard/worksheets", label: "Worksheets", Icon: FolderIcon },
+  { href: "/dashboard/item-analysis", label: "Item Analysis & MPS", Icon: ChartIcon },
   { href: "/dashboard/account", label: "Account", Icon: UserIcon },
 ];
 

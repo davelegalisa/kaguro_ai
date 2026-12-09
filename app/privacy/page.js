@@ -14,7 +14,7 @@ const SECTIONS = [
       "Your name, email address, and password (the password is stored securely by our login provider; we never see it).",
       "School details you choose to enter: school, school head, schools division, and region.",
       "What you type into the generator, such as grade level, subject, and learning competency.",
-      "The lesson plans, tests, and slides you save.",
+      "The lesson plans, tests, slides, and item analysis reports you save. Item analysis reports hold only class totals (how many learners got each item right), not learners' names or individual scores.",
       "A count of how many resources you generate each month, to apply your plan's limit.",
       "Reports you send with the Report a problem button, including the result you reported.",
     ],

@@ -18,7 +18,7 @@ create table if not exists public.profiles (
 create table if not exists public.resources (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  type text not null check (type in ('assessment', 'lesson_plan', 'slides', 'unpacking')),
+  type text not null check (type in ('assessment', 'lesson_plan', 'slides', 'unpacking', 'item_analysis')),
   title text not null,
   grade_level text,
   subject text,
@@ -282,3 +282,27 @@ on conflict (user_id) do nothing;
 
 -- Shows who the admins are (should list your email).
 select u.email as "KaGuro admins" from public.admins a join auth.users u on u.id = a.user_id;
+
+-- ============================================================================
+-- KaGuro AI: let teachers save Item Analysis & MPS reports in My Library.
+-- (Also in supabase/item-analysis.sql, for projects set up before this was added.)
+-- Safe to run more than once. Nothing is deleted; it only widens the list of allowed types.
+
+do $$
+declare c record;
+begin
+  -- Remove the old rule on resources.type, whatever it is named.
+  for c in
+    select conname from pg_constraint
+    where conrelid = 'public.resources'::regclass and contype = 'c' and pg_get_constraintdef(oid) ilike '%type%'
+  loop
+    execute format('alter table public.resources drop constraint %I', c.conname);
+  end loop;
+end $$;
+
+alter table public.resources add constraint resources_type_check
+  check (type in ('assessment', 'lesson_plan', 'slides', 'unpacking', 'item_analysis'));
+
+-- Should list item_analysis among the allowed types:
+select pg_get_constraintdef(oid) as "Allowed saved-work types"
+from pg_constraint where conrelid = 'public.resources'::regclass and conname = 'resources_type_check';

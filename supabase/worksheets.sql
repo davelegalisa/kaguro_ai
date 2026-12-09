@@ -96,7 +96,7 @@ create policy "Admins can delete worksheet files" on storage.objects
 -- ---------- Make yourself an admin ----------
 -- Change the email to the one you log in to KaGuro AI with, then run. Running it again does no harm.
 insert into public.admins (user_id)
-select id from auth.users where lower(email) = lower('davelegalisa@gmail.com')
+select id from auth.users where lower(email) = lower('PUT-YOUR-LOGIN-EMAIL-HERE')
 on conflict (user_id) do nothing;
 
 -- Shows who the admins are (should list your email).

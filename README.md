@@ -47,6 +47,14 @@ The **Worksheets** page has a folder for every grade (Kindergarten to Grade 12).
 
 To turn it on, open `supabase/worksheets.sql`, replace `PUT-YOUR-LOGIN-EMAIL-HERE` with the email you log in to KaGuro with, then paste it into the Supabase SQL Editor and run it. The result lists the admin emails. To add another admin later, run the last `insert into public.admins …` line again with their email. Files can be PDF, Word, PowerPoint, Excel, PNG, or JPG, up to 25 MB each. The subject list is in `lib/worksheetFolders.js`.
 
+## Item Analysis & MPS
+
+On the **Item Analysis & MPS** page a teacher types the exam name, the number of boys and girls who took the test, the number of items, and how many learners got each item right (or pastes the column from Excel). KaGuro works out each item's difficulty index, the mean score, the Mean Percentage Score (MPS), and the mastery level using DepEd's 7-level scale (Mastered 96–100%, Closely Approximating Mastery 86–95%, Moving Towards Mastery 66–85%, Average Mastery 35–65%, Low Mastery 15–34%, Very Low Mastery 5–14%, Absolutely No Mastery 0–4%). Items answered correctly by fewer than 75% of the class are marked Least Learned.
+
+**Download Excel** gives an A4 report with the school header, the item table, a summary, the least learned items, and signature lines. The cells use formulas, so changing a number in Excel updates the results. The math is in `lib/itemAnalysis.js` and the Excel layout in `lib/exportItemAnalysis.js`.
+
+To let teachers **save** reports to My Library, paste `supabase/item-analysis.sql` into the Supabase SQL Editor and run it once. Without it, downloading still works.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.
@@ -64,7 +72,7 @@ You do not need to run the database script again: your Supabase project still ha
 |---|---|
 | `app/page.js` | Landing page |
 | `app/login/page.js` | Log in and create account |
-| `app/dashboard/` | Teacher dashboard, generator, library, and worksheets |
+| `app/dashboard/` | Teacher dashboard, generator, library, worksheets, and item analysis |
 | `app/api/generate/route.js` | Server route that checks limits and calls Gemini |
 | `components/` | Generator form, editors, logo |
 | `lib/prompts.js` | Everything the app tells Gemini |
@@ -74,6 +82,7 @@ You do not need to run the database script again: your Supabase project still ha
 | `lib/exportPptx.js` | PowerPoint export |
 | `supabase/schema.sql` | Database tables and security rules |
 | `supabase/worksheets.sql` | Worksheets folders, file storage, and admins |
+| `supabase/item-analysis.sql` | Lets item analysis reports be saved in My Library |
 
 ## Safety notes
 

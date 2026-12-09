@@ -135,3 +135,12 @@ export const ChevronRightIcon = (p) => (
     <path d="m9 18 6-6-6-6" />
   </Icon>
 );
+
+export const ChartIcon = (p) => (
+  <Icon {...p}>
+    <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+    <path d="M18 17V9" />
+    <path d="M13 17V5" />
+    <path d="M8 17v-3" />
+  </Icon>
+);
