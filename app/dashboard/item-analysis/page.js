@@ -202,7 +202,7 @@ function ReportEditor({ id: openId, onNew, onSavedNew }) {
 
       {/* Toolbar */}
       {/* On phones: status on its own line, then one row of short buttons. */}
-      <div className="card sticky top-2 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5">
+      <div className="card sticky top-[4.5rem] z-10 md:top-2 flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5">
         <p className="w-full min-w-0 text-sm text-tinta/60 sm:mr-auto sm:w-auto" role="status">{status}</p>
         <button type="button" className="btn-ghost" onClick={startNew}>
           New<span className="hidden sm:inline"> report</span>

@@ -67,7 +67,7 @@ export default function ResourceEditor({ resource, onBack, backLabel = "← Back
   return (
     <div className="space-y-5">
       {/* Toolbar */}
-      <div className="card sticky top-2 z-10 flex flex-wrap items-center gap-3 py-3">
+      <div className="card sticky top-[4.5rem] z-10 md:top-2 flex flex-wrap items-center gap-3 py-3">
         {onBack && (
           <button
             onClick={onBack}

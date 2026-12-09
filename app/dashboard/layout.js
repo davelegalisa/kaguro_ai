@@ -1,12 +1,22 @@
 "use client";
 import Link from "next/link";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
-import SessionProvider from "@/components/SessionProvider";
+import SessionProvider, { useSession } from "@/components/SessionProvider";
 import { Credit } from "@/components/CreditLine";
 import InstallAppButton from "@/components/InstallAppButton";
-import { ChartIcon, FolderIcon, HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
+import {
+  ChartIcon,
+  CloseIcon,
+  FolderIcon,
+  HomeIcon,
+  LibraryIcon,
+  LogOutIcon,
+  MenuIcon,
+  SparkIcon,
+  UserIcon,
+} from "@/components/Icons";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
@@ -21,16 +31,16 @@ const NAV = [
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
-  // On phones the menu scrolls sideways; keep the current page's tab in view.
-  // Runs when the menu first appears (after the login check) and on every page change.
-  const navRef = useCallback(
-    (nav) => {
-      const active = nav?.querySelector(`a[href="${pathname}"]`);
-      if (!active || nav.scrollWidth <= nav.clientWidth) return;
-      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
-    },
-    [pathname]
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const menuButton = useRef(null);
+
+  // Close the phone menu whenever the page changes (a menu link, or the Back button).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+  }
 
   async function signOut() {
     await getSupabase().auth.signOut();
@@ -40,40 +50,29 @@ export default function DashboardLayout({ children }) {
   return (
     <SessionProvider>
       <div className="min-h-screen md:flex">
-        <aside className="border-b border-tinta/10 bg-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-          <div className="flex items-center justify-between gap-2 px-5 py-4 md:block md:py-6">
+        {/* Phones: a slim bar with the menu button. Computers: the sidebar. */}
+        <aside
+          inert={menuOpen}
+          className="sticky top-0 z-30 border-b border-tinta/10 bg-white md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r"
+        >
+          <div className="flex items-center gap-2 px-3 py-3 md:block md:px-5 md:py-6">
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="phone-menu"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-tinta hover:bg-tinta/5 md:hidden"
+            >
+              <MenuIcon size={22} />
+            </button>
             <Link href="/dashboard" className="shrink-0"><Logo size={32} /></Link>
-            <div className="flex items-center gap-1 md:hidden">
-              <InstallAppButton
-                className="btn-primary whitespace-nowrap px-3 py-2 text-xs"
-                showIcon={false}
-                label={
-                  <>
-                    <span className="min-[380px]:hidden">Get App</span>
-                    <span className="hidden min-[380px]:inline">Download App</span>
-                  </>
-                }
-              />
-              <button onClick={signOut} className="btn-ghost">Log out</button>
-            </div>
           </div>
-          <nav ref={navRef} className="relative flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-0">
-            {NAV.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition ${
-                    active ? "bg-pisara-light text-pisara" : "text-tinta/75 hover:bg-tinta/5 hover:text-tinta"
-                  }`}
-                >
-                  <item.Icon size={18} className="shrink-0" />
-                  {item.label}
-                </Link>
-              );
-            })}
+          <nav className="hidden flex-col gap-1 px-3 md:flex">
+            {NAV.map((item) => (
+              <NavLink key={item.href} item={item} active={pathname === item.href} />
+            ))}
           </nav>
           <div className="hidden px-3 pt-6 md:block">
             <InstallAppButton className="btn-secondary w-full" />
@@ -82,11 +81,123 @@ export default function DashboardLayout({ children }) {
             Log out
           </button>
         </aside>
-        <main className="flex flex-1 flex-col px-5 py-6 md:min-h-screen md:px-10 md:py-8">
+
+        <PhoneMenu
+          open={menuOpen}
+          onClose={closeMenu}
+          returnFocusTo={menuButton}
+          pathname={pathname}
+          onSignOut={signOut}
+        />
+
+        <main inert={menuOpen} className="flex flex-1 flex-col px-5 py-6 md:min-h-screen md:px-10 md:py-8">
           <div className="flex-1">{children}</div>
           <Credit className="mt-12" />
         </main>
       </div>
     </SessionProvider>
+  );
+}
+
+function NavLink({ item, active, large = false, onClick }) {
+  return (
+    <Link
+      href={item.href}
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={`flex items-center whitespace-nowrap rounded-md font-semibold transition ${
+        large ? "gap-3 px-3 py-3 text-base" : "gap-2.5 px-3 py-2 text-sm"
+      } ${active ? "bg-pisara-light text-pisara" : "text-tinta/75 hover:bg-tinta/5 hover:text-tinta"}`}
+    >
+      <item.Icon size={large ? 20 : 18} className="shrink-0" />
+      {item.label}
+    </Link>
+  );
+}
+
+// Phones only: the menu slides in from the left over a dimmed page.
+function PhoneMenu({ open, onClose, returnFocusTo, pathname, onSignOut }) {
+  const { user, profile } = useSession();
+  const closeButton = useRef(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (!open) {
+      // Put focus back on the menu button after closing.
+      if (wasOpen.current) returnFocusTo.current?.focus();
+      wasOpen.current = false;
+      return;
+    }
+    wasOpen.current = true;
+    closeButton.current?.focus();
+    const onKey = (event) => event.key === "Escape" && onClose();
+    const wide = window.matchMedia("(min-width: 768px)"); // e.g. a tablet turned sideways shows the sidebar
+    const onWide = () => wide.matches && onClose();
+    const scroll = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // the page behind doesn't scroll
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+      document.body.style.overflow = scroll;
+    };
+  }, [open, onClose, returnFocusTo]);
+
+  const name = profile?.full_name?.trim();
+  const itemClass = "flex w-full items-center gap-3 rounded-md px-3 py-3 text-base font-semibold transition hover:bg-tinta/5";
+
+  return (
+    <div className={`fixed inset-0 z-40 md:hidden ${open ? "" : "pointer-events-none"}`} inert={!open} aria-hidden={!open}>
+      <div
+        className={`absolute inset-0 bg-tinta/40 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
+        onClick={onClose}
+      />
+      {/* Slides with "left" (not transform) so the Download App help window still covers the whole screen. */}
+      <div
+        id="phone-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`absolute inset-y-0 flex w-80 max-w-[85vw] flex-col bg-white shadow-xl transition-[left] duration-200 ease-out ${
+          open ? "left-0" : "-left-80"
+        }`}
+      >
+        <div className="h-1 shrink-0 bg-[linear-gradient(90deg,var(--color-pisara)_0_50%,var(--color-gumamela)_50%_100%)]" />
+        <div className="flex items-center justify-between gap-2 border-b border-tinta/10 px-4 py-3">
+          <Link href="/dashboard" onClick={onClose}><Logo size={32} /></Link>
+          <button
+            ref={closeButton}
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-tinta/70 hover:bg-tinta/5 hover:text-tinta"
+          >
+            <CloseIcon size={22} />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-3 py-3">
+          {(name || user?.email) && (
+            <div className="mb-3 rounded-md bg-papel px-3 py-2.5">
+              <p className="text-xs text-tinta/55">Signed in as</p>
+              {name && <p className="truncate font-semibold">{name}</p>}
+              <p className="truncate text-sm text-tinta/60">{user?.email}</p>
+            </div>
+          )}
+          <nav className="flex flex-col gap-1">
+            {NAV.map((item) => (
+              <NavLink key={item.href} item={item} large active={pathname === item.href} onClick={onClose} />
+            ))}
+          </nav>
+          <div className="my-3 border-t border-tinta/10" />
+          <InstallAppButton className={`${itemClass} text-tinta/75 hover:text-tinta [&>svg]:mx-px`} />
+          <button type="button" onClick={onSignOut} className={`${itemClass} text-gumamela`}>
+            <LogOutIcon size={20} className="shrink-0" /> Log out
+          </button>
+        </div>
+        <p className="border-t border-tinta/10 px-5 py-3 text-xs text-tinta/45">KaGuro AI · Your partner in teaching</p>
+      </div>
+    </div>
   );
 }
