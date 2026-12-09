@@ -67,6 +67,10 @@ Everything downloads as Excel with working formulas. Kindergarten and Grade 1 (d
 
 To turn it on, paste `supabase/classes.sql` into the Supabase SQL Editor and run it once. Each teacher sees only their own classes.
 
+## Search
+
+The search box at the top of the sidebar (or the magnifying glass on phones, or the / key) searches saved work in My Library (title, subject, grade, and the competency typed), worksheets, classes, and learners (name or LRN), and offers shortcuts such as "SF2" or "lesson plan". Every word typed must match. The code is in `app/dashboard/search/page.js` and `lib/search.js`.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.

@@ -14,6 +14,7 @@ import {
   LibraryIcon,
   LogOutIcon,
   MenuIcon,
+  SearchIcon,
   SparkIcon,
   UserIcon,
   UsersIcon,
@@ -36,6 +37,32 @@ export default function DashboardLayout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const menuButton = useRef(null);
+  const searchBox = useRef(null);
+
+  // "/" or Ctrl+K (⌘K on Mac) jumps to search from anywhere in the dashboard.
+  useEffect(() => {
+    const onKey = (event) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName) || event.target?.isContentEditable;
+      const slash = event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey;
+      const cmdK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+      if (!slash && !cmdK) return;
+      event.preventDefault();
+      const pageBox = document.querySelector("[data-search-page]");
+      if (pageBox) pageBox.focus();
+      else if (searchBox.current && searchBox.current.offsetParent !== null) searchBox.current.focus();
+      else router.push("/dashboard/search");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router]);
+
+  function goSearch(event) {
+    event.preventDefault();
+    const q = searchBox.current?.value.trim() ?? "";
+    router.push(q ? `/dashboard/search?q=${encodeURIComponent(q)}` : "/dashboard/search");
+    if (searchBox.current) searchBox.current.value = "";
+    searchBox.current?.blur();
+  }
 
   // Close the phone menu whenever the page changes (a menu link, or the Back button).
   const [lastPath, setLastPath] = useState(pathname);
@@ -70,7 +97,30 @@ export default function DashboardLayout({ children }) {
               <MenuIcon size={22} />
             </button>
             <Link href="/dashboard" className="shrink-0"><Logo size={32} /></Link>
+            <Link
+              href="/dashboard/search"
+              aria-label="Search"
+              className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-tinta hover:bg-tinta/5 md:hidden"
+            >
+              <SearchIcon size={21} />
+            </Link>
           </div>
+          {pathname !== "/dashboard/search" && (
+            <form role="search" onSubmit={goSearch} className="hidden px-3 pb-3 md:block">
+              <div className="relative">
+                <SearchIcon size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tinta/40" />
+                <input
+                  ref={searchBox}
+                  type="search"
+                  name="q"
+                  placeholder="Search"
+                  aria-label="Search KaGuro (press / )"
+                  className="w-full rounded-md border border-tinta/15 bg-papel py-2 pl-9 pr-8 text-sm placeholder:text-tinta/45 focus:border-pisara focus:bg-white focus:outline-none"
+                />
+                <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-tinta/15 bg-white px-1.5 text-[11px] text-tinta/45">/</kbd>
+              </div>
+            </form>
+          )}
           <nav className="hidden flex-col gap-1 px-3 md:flex">
             {NAV.map((item) => (
               <NavLink key={item.href} item={item} active={pathname === item.href} />
