@@ -1,23 +1,35 @@
 "use client";
 import Link from "next/link";
+import { useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import SessionProvider from "@/components/SessionProvider";
 import { Credit } from "@/components/CreditLine";
 import InstallAppButton from "@/components/InstallAppButton";
-import { HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
+import { FolderIcon, HomeIcon, LibraryIcon, SparkIcon, UserIcon } from "@/components/Icons";
 import { getSupabase } from "@/lib/supabaseClient";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/dashboard/generate", label: "Generate", Icon: SparkIcon },
   { href: "/dashboard/library", label: "My Library", Icon: LibraryIcon },
+  { href: "/dashboard/worksheets", label: "Worksheets", Icon: FolderIcon },
   { href: "/dashboard/account", label: "Account", Icon: UserIcon },
 ];
 
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
+  // On phones the menu scrolls sideways; keep the current page's tab in view.
+  // Runs when the menu first appears (after the login check) and on every page change.
+  const navRef = useCallback(
+    (nav) => {
+      const active = nav?.querySelector(`a[href="${pathname}"]`);
+      if (!active || nav.scrollWidth <= nav.clientWidth) return;
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    },
+    [pathname]
+  );
 
   async function signOut() {
     await getSupabase().auth.signOut();
@@ -44,13 +56,14 @@ export default function DashboardLayout({ children }) {
               <button onClick={signOut} className="btn-ghost">Log out</button>
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-0">
+          <nav ref={navRef} className="relative flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-0">
             {NAV.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`flex items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition ${
                     active ? "bg-pisara-light text-pisara" : "text-tinta/75 hover:bg-tinta/5 hover:text-tinta"
                   }`}

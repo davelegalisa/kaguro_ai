@@ -41,6 +41,12 @@ When Gemini, Groq, OpenRouter, or Z.ai says its free limit is used up, KaGuro gr
 
 To turn this on, paste `supabase/ai-limits.sql` into the Supabase SQL Editor and run it. It shows a value named `AI_LIMITS_SECRET`; add that to `.env.local` and to Vercel (tick Sensitive). Without it, the app still works and teachers still get the "limit used up" message; the button just doesn't grey out.
 
+## Worksheets
+
+The **Worksheets** page has a folder for every grade (Kindergarten to Grade 12). Each grade has its DepEd subjects, and each subject has First, Second, and Third Term folders. Every logged-in teacher can open and download worksheets; only admins can upload, rename, or delete them.
+
+To turn it on, open `supabase/worksheets.sql`, replace `PUT-YOUR-LOGIN-EMAIL-HERE` with the email you log in to KaGuro with, then paste it into the Supabase SQL Editor and run it. The result lists the admin emails. To add another admin later, run the last `insert into public.admins …` line again with their email. Files can be PDF, Word, PowerPoint, Excel, PNG, or JPG, up to 25 MB each. The subject list is in `lib/worksheetFolders.js`.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.
@@ -58,7 +64,7 @@ You do not need to run the database script again: your Supabase project still ha
 |---|---|
 | `app/page.js` | Landing page |
 | `app/login/page.js` | Log in and create account |
-| `app/dashboard/` | Teacher dashboard, generator, and library |
+| `app/dashboard/` | Teacher dashboard, generator, library, and worksheets |
 | `app/api/generate/route.js` | Server route that checks limits and calls Gemini |
 | `components/` | Generator form, editors, logo |
 | `lib/prompts.js` | Everything the app tells Gemini |
@@ -67,6 +73,7 @@ You do not need to run the database script again: your Supabase project still ha
 | `lib/exportWord.js` | Test paper, answer key + TOS, and lesson plan (.docx) |
 | `lib/exportPptx.js` | PowerPoint export |
 | `supabase/schema.sql` | Database tables and security rules |
+| `supabase/worksheets.sql` | Worksheets folders, file storage, and admins |
 
 ## Safety notes
 
