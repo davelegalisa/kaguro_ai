@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Logo from "@/components/Logo";
 import { getSupabase } from "@/lib/supabaseClient";
+import { safeNext } from "@/lib/worksheetPaths";
 import { PLAN_LIMITS } from "@/lib/plans";
 
 // useSearchParams() needs a <Suspense> boundary around it.
@@ -20,6 +21,8 @@ function LoginForm() {
   const searchParams = useSearchParams();
   // Open the sign-up tab when the URL ends with ?mode=signup
   const [mode, setMode] = useState(searchParams.get("mode") === "signup" ? "signup" : "login");
+  // Where to go after logging in, e.g. back to a public worksheet page (?next=/worksheets/...).
+  const next = safeNext(searchParams.get("next")) ?? "/dashboard";
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,9 +33,9 @@ function LoginForm() {
   // Already logged in? Go straight to the dashboard.
   useEffect(() => {
     getSupabase().auth.getSession().then(({ data }) => {
-      if (data.session) router.replace("/dashboard");
+      if (data.session) router.replace(next);
     });
-  }, [router]);
+  }, [router, next]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -44,18 +47,18 @@ function LoginForm() {
     if (mode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
-      else router.replace("/dashboard");
+      else router.replace(next);
     } else {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: { full_name: fullName },
-          emailRedirectTo: `${window.location.origin}/dashboard`,
+          emailRedirectTo: `${window.location.origin}${next}`,
         },
       });
       if (error) setError(error.message);
-      else if (data.session) router.replace("/dashboard");
+      else if (data.session) router.replace(next);
       else setNotice("Check your email and click the confirmation link to finish creating your account.");
     }
     setBusy(false);
@@ -67,6 +70,11 @@ function LoginForm() {
         <Link href="/" className="mb-8 inline-block"><Logo showTagline /></Link>
 
         <div className="card p-7">
+          {next.startsWith("/worksheets") && (
+            <p className="alert-info mb-5 text-sm">
+              Log in or create a free account to download worksheets. You&apos;ll go back to the worksheet right after.
+            </p>
+          )}
           <div className="mb-6 grid grid-cols-2 rounded-md bg-papel p-1 text-sm font-semibold">
             {["login", "signup"].map((m) => (
               <button

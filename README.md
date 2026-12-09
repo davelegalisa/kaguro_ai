@@ -71,6 +71,12 @@ To turn it on, paste `supabase/classes.sql` into the Supabase SQL Editor and run
 
 The search box at the top of the sidebar (or the magnifying glass on phones, or the / key) searches saved work in My Library (title, subject, grade, and the competency typed), worksheets, classes, and learners (name or LRN), and offers shortcuts such as "SF2" or "lesson plan". Every word typed must match. The code is in `app/dashboard/search/page.js` and `lib/search.js`.
 
+## Public worksheet pages
+
+Anyone can browse the worksheet library at `/worksheets` (grade → subject → term → one page per worksheet), and search engines can list it. Downloading still needs a free account: visitors are sent to sign up or log in, then straight back to the worksheet. The pages refresh from Supabase every 5 minutes, and `/sitemap.xml` lists every public page.
+
+To turn it on, paste `supabase/public-worksheets.sql` into the Supabase SQL Editor and run it once (after `worksheets.sql`). It lets visitors read worksheet names only; files stay private. If you use your own domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://kaguro.ph`) in Vercel so the sitemap uses it.
+
 ## Restoring on a new computer
 
 Your code also lives on GitHub (the `kaguro-ai` repository) and your live site on Vercel, so losing a laptop does not lose the app.
@@ -100,6 +106,8 @@ You do not need to run the database script again: your Supabase project still ha
 | `supabase/worksheets.sql` | Worksheets folders, file storage, and admins |
 | `supabase/item-analysis.sql` | Lets item analysis reports be saved in My Library |
 | `supabase/classes.sql` | My Classes table (class lists, records, attendance) |
+| `supabase/public-worksheets.sql` | Lets visitors browse worksheet names (files still need an account) |
+| `app/worksheets/` | Public worksheet pages; `app/sitemap.js` and `app/robots.js` for search engines |
 
 ## Safety notes
 

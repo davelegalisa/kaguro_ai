@@ -2,8 +2,10 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import SiteCredit from "@/components/CreditLine";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
+import { siteUrl } from "@/lib/site";
 
 export const metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "KaGuro AI — AI Learning Assistant for Filipino Teachers",
   description:
     "Generate MATATAG-aligned lesson plans, quizzes, assessments, and PowerPoint slides with localized examples in English and Filipino.",

@@ -4,6 +4,7 @@
 // rename, and delete. The folder lists live in lib/worksheetFolders.js.
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { publicPath } from "@/lib/worksheetPaths";
 import { useSearchParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabaseClient";
 import { ChevronRightIcon, DownloadIcon, FolderIcon, UploadIcon } from "@/components/Icons";
@@ -122,9 +123,14 @@ function Worksheets() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-semibold">Worksheets</h1>
-        <p className="mt-1 text-tinta/60">Ready-to-print worksheets for every grade level, subject, and term.</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl font-semibold">Worksheets</h1>
+          <p className="mt-1 text-tinta/60">Ready-to-print worksheets for every grade level, subject, and term.</p>
+        </div>
+        <Link href={publicPath(grade, subject, term)} target="_blank" className="btn-ghost" title="The page anyone can find and share">
+          Public page ↗
+        </Link>
       </div>
 
       <Breadcrumb grade={grade} subject={subject} term={term} />
